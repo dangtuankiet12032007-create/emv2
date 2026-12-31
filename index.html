@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="englishmate-app" content="v2" />
   <title>EnglishMate — B1–B2 Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -349,6 +350,10 @@
     .letter-slot.slot-ok { background: var(--good-soft); border-color: var(--good); color: var(--good); }
     .letter-slot.slot-bad { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
 
+    /* Dropzone highlight */
+    .imp-dropzone { border: 1.5px dashed var(--border); transition: background 0.15s ease, border-color 0.15s ease; }
+    .imp-dropzone.dragover { background: var(--accent-soft); border-color: var(--accent); }
+
     /* Responsive Breakpoint: 820px (Galaxy Tab S9 Portrait = ~800px) */
     #mobile-nav {
       display: none;
@@ -622,11 +627,16 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <h3 class="font-display text-lg font-bold">🎧 Luyện nghe</h3>
             <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-export-lessons" class="btn-ghost px-3 py-1.5 rounded-xl text-xs font-bold" title="Xuất lessons.json để đồng bộ sang iPhone / Galaxy Tab S9">☁ Xuất lessons.json</button>
               <button type="button" id="btn-load-demo" class="btn-ghost px-3 py-1.5 rounded-xl text-xs font-bold">✨ Nạp mẫu demo</button>
               <button type="button" id="btn-open-import" class="btn-accent px-3.5 py-1.5 rounded-xl text-xs">+ Thêm bài / Lời thoại</button>
             </div>
           </div>
           <div id="lesson-chips" class="flex flex-wrap gap-1.5"></div>
+          <div id="lesson-meta-bar" class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]" style="color: var(--text-muted);">
+            <span id="lesson-source-badge"></span>
+            <span id="ext-conn-badge">⚪ Extension: Chưa kết nối</span>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
@@ -798,12 +808,16 @@
             <div id="prof-heatmap" class="grid grid-cols-12 gap-1"></div>
           </div>
           <div class="flex flex-wrap gap-2 pt-2 border-t" style="border-color: var(--border-inner);">
+            <button type="button" id="prof-export-lessons" class="btn-ghost px-4 py-2 rounded-xl text-xs font-bold">☁ Xuất lessons.json (Đồng bộ ĐT/Tab)</button>
             <button type="button" id="prof-export" class="btn-accent px-4 py-2 rounded-xl text-xs">⬇ Sao lưu dữ liệu (JSON)</button>
             <label class="btn-ghost px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
-              ⬆ Khôi phục từ JSON
-              <input id="prof-import" type="file" accept="application/json" class="hidden" />
+              ⬆ Nhập backup / lessons.json
+              <input id="prof-import" type="file" accept=".json,application/json" class="hidden" />
             </label>
           </div>
+          <p class="text-[11px]" style="color: var(--text-muted);">
+            Đồng bộ laptop → iPhone / Galaxy Tab S9: Tạo bài bằng Extension trên laptop → bấm <strong>☁ Xuất lessons.json</strong> → kéo đè lên thư mục gốc repo GitHub <strong>emv2</strong> (hoặc gửi qua LocalSend rồi bấm Nhập).
+          </p>
         </div>
       </section>
     </div>
@@ -923,15 +937,45 @@
         <h3 class="font-display text-xl font-bold">+ Thêm bài / Lời thoại</h3>
         <button type="button" id="close-import-modal" class="btn-ghost w-8 h-8 rounded-full text-sm font-bold">✕</button>
       </div>
-      <div class="flex flex-col gap-3">
+      <div class="flex gap-1.5 mb-3">
+        <button type="button" id="imp-tab-ext" class="btn-accent px-3.5 py-1.5 rounded-xl text-xs">🧩 Extension / File JSON</button>
+        <button type="button" id="imp-tab-yt" class="btn-ghost px-3.5 py-1.5 rounded-xl text-xs font-bold">🔗 Link YouTube (Netlify)</button>
+      </div>
+
+      <div id="imp-panel-ext" class="flex flex-col gap-3">
+        <div class="sub-card p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span id="imp-ext-status" style="color: var(--text-muted);">⚪ Chưa thấy Extension EnglishMate YT JSON3 trên trình duyệt này.</span>
+          <button type="button" id="imp-pull-ext" class="btn-accent px-3 py-1.5 rounded-lg text-xs hidden">↻ Nhận bài vừa lấy</button>
+        </div>
+
+        <label id="imp-dropzone" class="imp-dropzone sub-card p-4 text-center cursor-pointer flex flex-col items-center gap-1.5">
+          <span class="text-xl">📂</span>
+          <span class="text-xs font-bold">Bấm chọn hoặc kéo thả file <code>.json</code> / <code>.srt</code> / <code>.vtt</code></span>
+          <span class="text-[11px]" style="color: var(--text-muted);">Hỗ trợ file từ Extension, <code>lessons.json</code>, hoặc phụ đề <code>.srt/.vtt</code></span>
+          <input id="imp-file-input" type="file" accept=".json,.srt,.vtt,.txt,application/json" class="hidden" />
+        </label>
+
+        <input id="imp-ext-title" type="text" class="themed-input text-sm" placeholder="Tên bài (bỏ trống sẽ giữ tên gốc từ YouTube / file)..." />
+        <input id="imp-ext-url" type="text" class="themed-input text-sm" placeholder="Link YouTube (chỉ cần nếu bạn nạp file .srt / .vtt / text)..." />
+        <textarea id="imp-json-paste" rows="3" class="themed-input text-xs font-mono" placeholder="Hoặc dán JSON đã copy từ Extension (cũng nhận [mm:ss] / SRT / VTT)..."></textarea>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button type="button" id="imp-demo" class="btn-ghost px-3.5 py-2 rounded-xl text-xs font-bold">✨ Nạp mẫu demo</button>
+          <button type="button" id="imp-paste-save" class="btn-accent px-5 py-2 rounded-xl text-xs">Lưu bài nghe</button>
+        </div>
+      </div>
+
+      <div id="imp-panel-yt" class="hidden flex-col gap-3">
         <input id="imp-title" type="text" class="themed-input text-sm" placeholder="Tên bài nghe (để trống sẽ tự đặt)..." />
         <div class="flex flex-wrap sm:flex-nowrap gap-2">
           <input id="imp-url" type="text" class="themed-input text-sm flex-1" placeholder="Dán link YouTube (watch?v=, youtu.be/, shorts/)..." />
           <button type="button" id="imp-auto-sub" class="btn-accent px-3.5 py-2 rounded-xl text-xs whitespace-nowrap shrink-0">✨ Tự lấy phụ đề</button>
         </div>
         <div id="imp-sub-status" class="text-[11px] font-semibold hidden" style="color: var(--accent);"></div>
+        <p class="text-[11px]" style="color: var(--text-muted);">
+          Nếu YouTube chặn IP máy chủ Netlify (lỗi <code>LOGIN_REQUIRED</code>), hãy chuyển qua tab <strong>Extension / File JSON</strong> để lấy phụ đề trực tiếp từ trình duyệt laptop nhé.
+        </p>
         <div class="flex justify-end gap-2">
-          <button type="button" id="imp-demo" class="btn-ghost px-4 py-2 rounded-xl text-xs font-bold">✨ Nạp mẫu demo</button>
           <button type="button" id="imp-save" class="btn-accent px-5 py-2 rounded-xl text-xs">Tự lấy &amp; Lưu bài</button>
         </div>
       </div>
@@ -1078,6 +1122,7 @@
         artOpacity: stored.artOpacity != null ? stored.artOpacity : 1,
         motion: stored.motion !== false,
         lessons: Array.isArray(stored.lessons) && stored.lessons.length ? stored.lessons : DEMO_LESSONS,
+        deletedLessonIds: stored.deletedLessonIds && typeof stored.deletedLessonIds === 'object' ? stored.deletedLessonIds : {},
         vocab: Array.isArray(stored.vocab) && stored.vocab.length ? stored.vocab : SEED_VOCAB,
         xp: stored.xp || 0,
         streak: stored.streak || 1,
@@ -1172,7 +1217,7 @@
           document.body.classList.remove('art-peek');
           $('theme-modal').classList.add('hidden');
           $('note-modal').classList.add('hidden');
-          $('import-modal').classList.add('hidden');
+          $('import-modal').classList.add('hidden'); $('import-modal').classList.remove('flex');
           $('ai-chat-panel').classList.add('hidden');
         }
       });
@@ -1303,6 +1348,7 @@
       let dictDiff = 'med', dictRev = 0;
       let ytPlayer = null, ytReady = false, pendingVid = null, syncTimer = null;
       let mediaRec = null, recUrl = '';
+      let extConnected = false, extVersion = '';
 
       function extractYT(url) {
         const s = String(url || '').trim();
@@ -1311,29 +1357,186 @@
         return /^[a-zA-Z0-9_-]{11}$/.test(s) ? s : '';
       }
       function fmtTime(sec) { const s = Math.max(0, Math.floor(sec)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+      function parseSubTime(str) {
+        const parts = String(str || '').trim().replace(',', '.').split(':').map(Number);
+        if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+        if (parts.length === 2) return parts[0] * 60 + parts[1];
+        return NaN;
+      }
       function parseSub(raw) {
-        const lines = String(raw || '').replace(/\r/g, '').split('\n');
+        const clean = String(raw || '').replace(/\r/g, '').trim();
         const cues = [];
-        lines.forEach(l => {
-          const t = l.trim();
-          if (!t || t === 'WEBVTT' || /^\d+$/.test(t) || t.includes('-->')) return;
-          const m = t.match(/^\[?(\d{1,2}):(\d{2})\]?\s+(.+)$/);
-          if (m) cues.push({ start: Number(m[1]) * 60 + Number(m[2]), text: m[3].trim() });
-          else cues.push({ start: cues.length * 5, text: t });
-        });
+        if (clean.includes('-->')) {
+          clean.split(/\n\n+/).forEach(block => {
+            const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
+            const ti = lines.findIndex(l => l.includes('-->'));
+            if (ti === -1) return;
+            const [sStr, eStr] = lines[ti].split('-->');
+            const st = parseSubTime(sStr), en = parseSubTime(eStr.split(/\s+/)[0]);
+            if (!Number.isFinite(st)) return;
+            const text = lines.slice(ti + 1).join(' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+            if (text) cues.push({ start: st, end: Number.isFinite(en) && en > st ? en : st + 4, text });
+          });
+        } else {
+          clean.split('\n').forEach(l => {
+            const t = l.trim();
+            if (!t || t === 'WEBVTT' || /^\d+$/.test(t)) return;
+            const m = t.match(/^\[?(\d{1,2}):(\d{2})\]?\s+(.+)$/);
+            if (m) cues.push({ start: Number(m[1]) * 60 + Number(m[2]), text: m[3].trim() });
+            else cues.push({ start: cues.length * 5, text: t });
+          });
+        }
         cues.forEach((c, i) => {
-          c.end = cues[i + 1] ? Math.max(c.start + 1.5, cues[i + 1].start) : c.start + 5;
+          const next = cues[i + 1];
+          if (!Number.isFinite(c.end) || c.end <= c.start) {
+            c.end = next ? Math.max(c.start + 1.0, next.start) : c.start + 5;
+          } else if (next && next.start > c.start && c.end > next.start) {
+            c.end = Math.max(c.start + 0.2, next.start);
+          }
           const ws = c.text.split(/\s+/).filter(Boolean);
           const step = (c.end - c.start) / Math.max(1, ws.length);
           c.words = ws.map((w, j) => ({ text: w, start: c.start + j * step, end: c.start + (j + 1) * step }));
         });
         return cues;
       }
+
+      function normalizeLessonObj(raw, fallbackTitle = '', fallbackVid = '') {
+        if (!raw || typeof raw !== 'object' || !Array.isArray(raw.cues) || !raw.cues.length) return null;
+        const cues = raw.cues
+          .filter(c => c && typeof c.text === 'string' && c.text.trim())
+          .map(c => ({
+            start: Math.max(0, Number(c.start) || 0),
+            end: Number.isFinite(Number(c.end)) ? Number(c.end) : undefined,
+            text: c.text.trim(),
+            vi: c.vi ? String(c.vi) : undefined,
+            ipa: c.ipa ? String(c.ipa) : undefined,
+            words: Array.isArray(c.words) && c.words.length
+              ? c.words.map(w => ({
+                  text: String(w.text || '').trim(),
+                  start: Number(w.start) || 0,
+                  end: Number(w.end) || (Number(w.start) || 0) + 0.2
+                })).filter(w => w.text)
+              : undefined
+          }));
+        if (!cues.length) return null;
+        const vid = extractYT(raw.videoId || raw.url || fallbackVid || '');
+        const id = raw.id ? String(raw.id) : (vid ? 'yt-' + vid : 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5));
+        const title = String(raw.title || fallbackTitle || (vid ? `YouTube (${vid})` : 'Bài nghe mới')).trim();
+        return {
+          id, title, videoId: vid,
+          updatedAt: Number(raw.updatedAt) || Date.now(),
+          meta: raw.meta && typeof raw.meta === 'object' ? raw.meta : undefined,
+          cues
+        };
+      }
+
+      function upsertLessons(list, { fromRemote = false, selectFirst = false } = {}) {
+        let added = 0, updated = 0, firstId = null;
+        const isOnlyDemo = state.lessons.every(l => l.id === 'l-habits' || l.id === 'l-story');
+        for (const raw of list) {
+          const nl = normalizeLessonObj(raw);
+          if (!nl) continue;
+          if (fromRemote) {
+            const delAt = state.deletedLessonIds && state.deletedLessonIds[nl.id];
+            if (delAt && delAt >= (nl.updatedAt || 0)) continue;
+          } else if (state.deletedLessonIds && state.deletedLessonIds[nl.id]) {
+            delete state.deletedLessonIds[nl.id];
+          }
+          const idx = state.lessons.findIndex(x =>
+            x.id === nl.id || (nl.videoId && x.videoId === nl.videoId && x.id.startsWith('yt-') && nl.id.startsWith('yt-'))
+          );
+          if (idx >= 0) {
+            const cur = state.lessons[idx];
+            if (fromRemote && (cur.updatedAt || 0) >= (nl.updatedAt || 0)) continue;
+            state.lessons[idx] = nl;
+            updated++;
+            if (!firstId) firstId = nl.id;
+          } else {
+            if (fromRemote) state.lessons.push(nl);
+            else state.lessons.unshift(nl);
+            added++;
+            if (!firstId) firstId = nl.id;
+          }
+        }
+        if (fromRemote && isOnlyDemo && added > 0) {
+          const rIds = new Set(list.map(x => x && x.id).filter(Boolean));
+          const customFirst = state.lessons.filter(x => rIds.has(x.id));
+          const rest = state.lessons.filter(x => !rIds.has(x.id));
+          if (customFirst.length) {
+            state.lessons = [...customFirst, ...rest];
+            firstId = customFirst[0].id;
+          }
+        }
+        if (added || updated) {
+          saveState();
+          if (selectFirst && firstId) selectLesson(firstId);
+          else { renderLessonChips(); renderLessonMeta(); }
+        }
+        return { added, updated, firstId };
+      }
+
+      function renderLessonMeta() {
+        const l = getLesson();
+        const badge = $('lesson-source-badge');
+        if (badge && l) {
+          const m = l.meta || {};
+          const count = Array.isArray(l.cues) ? l.cues.length : 0;
+          if (m.source === 'json3' || m.source === 'srv3' || m.source === 'vtt' || m.source === 'xml') {
+            const kind = m.isAuto ? 'Auto' : 'Thủ công';
+            const wt = m.hasWordTiming ? 'chuẩn từng từ' : 'theo câu';
+            badge.innerHTML = `<span style="color: var(--good); font-weight: 700;">✓ ${esc(String(m.source).toUpperCase())}</span> · ${kind} (${wt}) · ${count} câu`;
+          } else if (l.id === 'l-habits' || l.id === 'l-story' || m.source === 'demo') {
+            badge.textContent = `Mẫu demo · ${count} câu`;
+          } else {
+            badge.textContent = `${count} câu phụ đề`;
+          }
+        }
+        const extBadge = $('ext-conn-badge');
+        const impExt = $('imp-ext-status');
+        const pullBtn = $('imp-pull-ext');
+        if (extConnected) {
+          const txt = `🟢 Extension JSON3 ${extVersion ? 'v' + extVersion : ''} đã kết nối`;
+          if (extBadge) { extBadge.textContent = txt; extBadge.style.color = 'var(--good)'; }
+          if (impExt) { impExt.textContent = txt; impExt.style.color = 'var(--good)'; }
+          if (pullBtn) pullBtn.classList.remove('hidden');
+        } else {
+          if (extBadge) { extBadge.textContent = '⚪ Extension: Chưa kết nối'; extBadge.style.color = 'var(--text-muted)'; }
+          if (impExt) { impExt.textContent = '⚪ Chưa thấy Extension EnglishMate YT JSON3 trên trình duyệt này.'; impExt.style.color = 'var(--text-muted)'; }
+          if (pullBtn) pullBtn.classList.add('hidden');
+        }
+      }
+
+      function exportLessonsJson() {
+        const payload = JSON.stringify(state.lessons, null, 2);
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([payload], { type: 'application/json' }));
+        a.download = 'lessons.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        toast(`Đã xuất lessons.json (${state.lessons.length} bài) — kéo đè lên GitHub emv2 nhé!`);
+      }
+
+      async function syncRemoteLessons() {
+        if (!/^https?:$/i.test(location.protocol)) return;
+        try {
+          const res = await fetch(`./lessons.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) return;
+          const text = await res.text();
+          if (!text.trim().startsWith('[') && !text.trim().startsWith('{')) return;
+          const parsed = JSON.parse(text);
+          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.lessons) ? parsed.lessons : []);
+          if (!arr.length) return;
+          const onlyDemo = state.lessons.every(l => l.id === 'l-habits' || l.id === 'l-story');
+          const { added, updated } = upsertLessons(arr, { fromRemote: true, selectFirst: onlyDemo });
+          if (added || updated) toast(`☁ Đã đồng bộ ${added + updated} bài từ lessons.json!`);
+        } catch (e) {}
+      }
       function getLesson() { return state.lessons.find(l => l.id === activeLessonId) || state.lessons[0]; }
       function ensureCueWords(l) {
+        if (!l || !Array.isArray(l.cues)) return;
         l.cues.forEach((c, i) => {
-          if (!c.end) c.end = l.cues[i + 1] ? l.cues[i + 1].start : c.start + 5;
-          if (!c.words) {
+          if (!Number.isFinite(c.end) || c.end <= c.start) c.end = l.cues[i + 1] ? Math.max(c.start + 0.2, l.cues[i + 1].start) : c.start + 5;
+          if (!Array.isArray(c.words) || !c.words.length) {
             const ws = c.text.split(/\s+/).filter(Boolean), step = (c.end - c.start) / Math.max(1, ws.length);
             c.words = ws.map((w, j) => ({ text: w, start: c.start + j * step, end: c.start + (j + 1) * step }));
           }
@@ -1385,8 +1588,10 @@
           });
           if (fc >= 0 && fc !== cueIdx) {
             cueIdx = fc; renderSubList();
-            const active = document.querySelector(`.cue-row[data-ci="${cueIdx}"]`);
-            if (active) active.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (listenMode === 'sub') {
+              const active = document.querySelector(`.cue-row[data-ci="${cueIdx}"]`);
+              if (active) active.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
           }
           if (fw !== wordIdx) {
             document.querySelectorAll('.t-word.active-word').forEach(el => el.classList.remove('active-word'));
@@ -1411,6 +1616,8 @@
           const target = state.lessons.find(x => x.id === delId);
           if (!confirm(`Xóa bài "${target ? target.title : ''}"?`)) return;
           state.lessons = state.lessons.filter(x => x.id !== delId);
+          state.deletedLessonIds = state.deletedLessonIds || {};
+          state.deletedLessonIds[delId] = Date.now();
           if (activeLessonId === delId) activeLessonId = state.lessons[0].id;
           saveState();
           selectLesson(activeLessonId);
@@ -1418,14 +1625,14 @@
         });
       }
       function selectLesson(id) {
-        activeLessonId = id; cueIdx = 0; dictRev = 0;
+        activeLessonId = id; cueIdx = 0; wordIdx = -1; dictRev = 0;
         const l = getLesson(); ensureCueWords(l);
         const ytLink = $('yt-open-link');
         if (ytLink) {
           if (l.videoId) { ytLink.href = 'https://www.youtube.com/watch?v=' + l.videoId; ytLink.classList.remove('hidden'); }
           else ytLink.classList.add('hidden');
         }
-        renderLessonChips(); renderSubList(); renderDictMode(); renderShadowMode();
+        renderLessonChips(); renderLessonMeta(); renderSubList(); renderDictMode(); renderShadowMode();
         if (l.videoId) loadYT(l.videoId); else $('tts-fallback').classList.remove('hidden');
       }
       function renderSubList() {
@@ -1466,7 +1673,8 @@
         return '•'.repeat(c.length);
       }
       function renderDictMode() {
-        const l = getLesson(), c = l.cues[cueIdx] || l.cues[0];
+        const l = getLesson(), c = (l && l.cues[cueIdx]) || (l && l.cues[0]);
+        if (!c) { $('dict-blanks').innerHTML = ''; return; }
         const ws = c.text.split(/\s+/);
         $('dict-blanks').innerHTML = ws.map((w, i) => `
           <button type="button" class="word-blank ${i < dictRev ? 'revealed' : ''}" data-i="${i}">${i < dictRev ? esc(w) : esc(maskW(w, dictDiff))}</button>
@@ -1474,7 +1682,8 @@
         $('dict-blanks').querySelectorAll('.word-blank').forEach(b => b.onclick = () => { dictRev = Math.max(dictRev, Number(b.getAttribute('data-i')) + 1); renderDictMode(); });
       }
       function checkDict() {
-        const l = getLesson(), c = l.cues[cueIdx] || l.cues[0];
+        const l = getLesson(), c = (l && l.cues[cueIdx]) || (l && l.cues[0]);
+        if (!c) return;
         const target = c.text.split(/\s+/);
         const typed = $('dict-input').value.trim().split(/\s+/).filter(Boolean);
         let ok = 0;
@@ -1488,7 +1697,8 @@
         if (pct === 100) { addXP(10); toast('Chính xác 100%! +10 EXP'); }
       }
       function renderShadowMode() {
-        const l = getLesson(), c = l.cues[cueIdx] || l.cues[0];
+        const l = getLesson(), c = (l && l.cues[cueIdx]) || (l && l.cues[0]);
+        if (!c) { $('shadow-sentence').textContent = ''; $('shadow-ipa').textContent = ''; $('shadow-vi').textContent = ''; return; }
         $('shadow-sentence').textContent = c.text;
         $('shadow-ipa').textContent = c.ipa ? '/' + c.ipa + '/' : '';
         $('shadow-vi').textContent = c.vi || '';
@@ -1536,11 +1746,104 @@
           mediaRec.start(); $('shadow-rec-btn').textContent = '⏹ Dừng ghi';
         }).catch(() => toast('Không truy cập được micro.'));
       };
-      $('btn-open-import').onclick = () => { $('import-modal').classList.remove('hidden'); $('import-modal').classList.add('flex'); };
-      $('close-import-modal').onclick = () => { $('import-modal').classList.add('hidden'); $('import-modal').classList.remove('flex'); };
+      const closeImportModal = () => { $('import-modal').classList.add('hidden'); $('import-modal').classList.remove('flex'); };
+      $('btn-export-lessons').onclick = $('prof-export-lessons').onclick = exportLessonsJson;
+      $('btn-open-import').onclick = () => { renderLessonMeta(); $('import-modal').classList.remove('hidden'); $('import-modal').classList.add('flex'); };
+      $('close-import-modal').onclick = closeImportModal;
+
+      function switchImpTab(which) {
+        const isExt = which === 'ext';
+        $('imp-tab-ext').className = isExt ? 'btn-accent px-3.5 py-1.5 rounded-xl text-xs' : 'btn-ghost px-3.5 py-1.5 rounded-xl text-xs font-bold';
+        $('imp-tab-yt').className = !isExt ? 'btn-accent px-3.5 py-1.5 rounded-xl text-xs' : 'btn-ghost px-3.5 py-1.5 rounded-xl text-xs font-bold';
+        $('imp-panel-ext').classList.toggle('hidden', !isExt);
+        $('imp-panel-ext').classList.toggle('flex', isExt);
+        $('imp-panel-yt').classList.toggle('hidden', isExt);
+        $('imp-panel-yt').classList.toggle('flex', !isExt);
+      }
+      $('imp-tab-ext').onclick = () => switchImpTab('ext');
+      $('imp-tab-yt').onclick = () => switchImpTab('yt');
+
+      function handleImportedPayload(rawText, customTitle = '', customUrl = '') {
+        const txt = String(rawText || '').trim();
+        if (!txt) return toast('Chưa có nội dung phụ đề hoặc file JSON!');
+        if (txt.startsWith('{') || txt.startsWith('[')) {
+          try {
+            const parsed = JSON.parse(txt);
+            // Full backup JSON
+            if (parsed && !Array.isArray(parsed) && Array.isArray(parsed.lessons) && (Array.isArray(parsed.vocab) || parsed.xp != null)) {
+              state = Object.assign(state, parsed);
+              saveState(); applyTheme(); updateHeader();
+              selectLesson(state.lessons[0]?.id || activeLessonId);
+              renderProfile();
+              closeImportModal();
+              toast(`Đã khôi phục toàn bộ dữ liệu (${state.lessons.length} bài)!`);
+              return true;
+            }
+            // Array of lessons (lessons.json)
+            if (Array.isArray(parsed)) {
+              const { added, updated } = upsertLessons(parsed, { selectFirst: true });
+              if (!added && !updated) return toast('File JSON không chứa bài nghe hợp lệ.');
+              closeImportModal(); switchView('listen');
+              toast(`Đã nhập ${added + updated} bài từ lessons.json!`);
+              return true;
+            }
+            // Single lesson object from Extension
+            const nl = normalizeLessonObj(parsed, customTitle, customUrl);
+            if (!nl) return toast('JSON thiếu mảng cues phụ đề hợp lệ.');
+            if (customTitle) nl.title = customTitle;
+            if (customUrl) { const vid = extractYT(customUrl); if (vid) nl.videoId = vid; }
+            upsertLessons([nl], { selectFirst: true });
+            closeImportModal(); switchView('listen');
+            toast(`Đã nhập "${nl.title}" (${nl.cues.length} câu)!`);
+            return true;
+          } catch (err) {
+            return toast('JSON không đúng định dạng: ' + err.message);
+          }
+        }
+        // Fallback SRT / VTT / [mm:ss] transcript text
+        const cues = parseSub(txt);
+        if (!cues.length) return toast('Không đọc được dòng phụ đề nào.');
+        const vid = extractYT(customUrl);
+        const nl = {
+          id: 'c-' + Date.now(),
+          title: customTitle || (vid ? `YouTube (${vid})` : 'Bài nghe nhập tay'),
+          videoId: vid,
+          updatedAt: Date.now(),
+          meta: { source: txt.includes('-->') ? 'srt' : 'text', isAuto: false, hasWordTiming: false },
+          cues
+        };
+        upsertLessons([nl], { selectFirst: true });
+        closeImportModal(); switchView('listen');
+        toast(`Đã thêm "${nl.title}" (${cues.length} câu)!`);
+        return true;
+      }
+
+      const dz = $('imp-dropzone');
+      const handleImpFile = f => {
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const fallbackName = f.name.replace(/\.(json|srt|vtt|txt)$/i, '');
+          const ok = handleImportedPayload(r.result, $('imp-ext-title').value.trim() || (f.name.endsWith('.json') ? '' : fallbackName), $('imp-ext-url').value.trim());
+          if (ok) { $('imp-ext-title').value = ''; $('imp-ext-url').value = ''; $('imp-json-paste').value = ''; }
+        };
+        r.readAsText(f);
+      };
+      $('imp-file-input').onchange = e => { handleImpFile(e.target.files[0]); e.target.value = ''; };
+      dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+      dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+      dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('dragover'); handleImpFile(e.dataTransfer?.files?.[0]); });
+      $('imp-paste-save').onclick = () => {
+        const ok = handleImportedPayload($('imp-json-paste').value, $('imp-ext-title').value.trim(), $('imp-ext-url').value.trim());
+        if (ok) { $('imp-json-paste').value = ''; $('imp-ext-title').value = ''; $('imp-ext-url').value = ''; }
+      };
+      $('imp-pull-ext').onclick = () => {
+        window.postMessage({ source: 'ENGLISHMATE_APP', type: 'EM_REQUEST_LAST_LESSON' }, '*');
+      };
+
       $('btn-load-demo').onclick = $('imp-demo').onclick = () => {
         if (!state.lessons.some(l => l.id === DEMO_LESSONS[0].id)) state.lessons.unshift(DEMO_LESSONS[0]);
-        saveState(); selectLesson(DEMO_LESSONS[0].id); $('import-modal').classList.add('hidden'); toast('Đã nạp mẫu demo!');
+        saveState(); selectLesson(DEMO_LESSONS[0].id); closeImportModal(); toast('Đã nạp mẫu demo!');
       };
       let fetchedAutoCues = null;
       $('imp-url').addEventListener('input', () => { fetchedAutoCues = null; });
@@ -1568,7 +1871,7 @@
           fetchedAutoCues = null;
           st.style.color = 'var(--bad)';
           st.textContent = '✗ Lỗi: ' + err.message;
-          toast('Không lấy được phụ đề tự động.');
+          toast('Không lấy được qua Netlify — hãy dùng Extension JSON3!');
           return null;
         } finally {
           btn.disabled = false; btn.textContent = '✨ Tự lấy phụ đề';
@@ -1589,12 +1892,37 @@
         const cues = (fetchedAutoCues && fetchedAutoCues.length) ? fetchedAutoCues : await fetchAutoTranscript(vid);
         if (!cues || !cues.length) return;
         const title = $('imp-title').value.trim() || ('YouTube (' + vid + ')');
-        const nl = { id: 'c-' + Date.now(), title, videoId: vid, cues };
+        const nl = { id: 'yt-' + vid, title, videoId: vid, updatedAt: Date.now(), meta: { source: 'json3', isAuto: true, hasWordTiming: true }, cues };
         fetchedAutoCues = null;
         $('imp-sub-status').classList.add('hidden');
-        state.lessons.unshift(nl); saveState(); $('import-modal').classList.add('hidden');
-        selectLesson(nl.id); toast('Đã thêm bài nghe mới!');
+        upsertLessons([nl], { selectFirst: true });
+        closeImportModal(); toast('Đã thêm bài nghe mới!');
       };
+
+      /* ================= CHROME EXTENSION BRIDGE LISTENER ================= */
+      window.addEventListener('message', ev => {
+        if (ev.source !== window || !ev.data || ev.data.source !== 'EM_EXT_BRIDGE') return;
+        const { type } = ev.data;
+        if (type === 'EM_EXT_READY') {
+          extConnected = true;
+          extVersion = ev.data.version || '';
+          renderLessonMeta();
+        } else if (type === 'EM_IMPORT_LESSONS') {
+          const incoming = Array.isArray(ev.data.lessons) ? ev.data.lessons : [];
+          if (!incoming.length) return;
+          const ids = incoming.map(x => x && x.id).filter(Boolean);
+          const { added, updated, firstId } = upsertLessons(incoming, { selectFirst: true });
+          window.postMessage({ source: 'ENGLISHMATE_APP', type: 'EM_IMPORT_ACK', ids }, '*');
+          if (added || updated) {
+            closeImportModal();
+            switchView('listen');
+            const target = state.lessons.find(x => x.id === firstId);
+            toast(`✓ Đã nhận "${target ? target.title : 'bài nghe'}" (${target?.cues?.length || 0} câu) từ Extension!`);
+          }
+        } else if (type === 'EM_NO_LAST_LESSON') {
+          toast('Extension chưa lưu bài nào — mở video YouTube rồi bấm Lấy phụ đề trước nhé!');
+        }
+      });
 
       /* ================= TAB 2: LUYỆN TỪ (5 MINI-GAMES) ================= */
       let gTab = 'srs', fcIdx = 0, fcFlip = false;
@@ -1978,8 +2306,8 @@
         const f = e.target.files[0]; if (!f) return;
         const r = new FileReader();
         r.onload = () => {
-          try { state = Object.assign(state, JSON.parse(r.result)); saveState(); applyTheme(); updateHeader(); renderProfile(); toast('Đã khôi phục dữ liệu!'); }
-          catch (err) { toast('File JSON không hợp lệ.'); }
+          handleImportedPayload(r.result);
+          e.target.value = '';
         };
         r.readAsText(f);
       };
@@ -1988,8 +2316,14 @@
       try {
         applyTheme();
         updateHeader();
+        if (document.documentElement.getAttribute('data-em-ext')) {
+          extConnected = true;
+          extVersion = document.documentElement.getAttribute('data-em-ext');
+        }
         selectLesson(activeLessonId);
         switchView('listen');
+        window.postMessage({ source: 'ENGLISHMATE_APP', type: 'EM_PING' }, '*');
+        syncRemoteLessons();
       } catch (err) {
         console.error('Boot error:', err);
       }

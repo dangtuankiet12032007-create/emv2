@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="starry">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>EnglishMate — B1–B2 Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & 5 THEMES
+       ========================================================================= */
+    :root {
+      --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      --font-display: "Playfair Display", Georgia, serif;
+      --glass-alpha: 0.78;
+      --art-opacity: 1;
+      --radius: 18px;
+      --radius-sm: 12px;
+    }
+
+    /* 1. Starry Night (Đêm đầy sao) */
+    [data-theme="starry"] {
+      --bg: #0b1c40;
+      --surface-rgb: 11, 25, 56;
+      --surface-2-rgb: 22, 46, 92;
+      --border: rgba(247, 215, 116, 0.44);
+      --border-inner: rgba(247, 215, 116, 0.22);
+      --text: #faf6eb;
+      --text-muted: #c6d7ee;
+      --accent: #f7d774;
+      --accent-2: #e5a93c;
+      --accent-soft: rgba(247, 215, 116, 0.18);
+      --accent-ink: #1a1302;
+      --good: #4ade80;
+      --good-soft: rgba(74, 222, 128, 0.2);
+      --bad: #fb7185;
+      --bad-soft: rgba(251, 113, 133, 0.2);
+      --kw-bg: #f7d774;
+      --kw-ink: #1a1302;
+      --shadow: 0 16px 40px -12px rgba(2, 8, 26, 0.7);
+    }
+
+    /* 2. Bright Morning Forest (Rừng cây ban mai — BRIGHT & SUNNY) */
+    [data-theme="forest"] {
+      --bg: #e8f8ee;
+      --surface-rgb: 255, 255, 255;
+      --surface-2-rgb: 232, 248, 236;
+      --border: rgba(22, 163, 74, 0.36);
+      --border-inner: rgba(22, 163, 74, 0.2);
+      --text: #143622;
+      --text-muted: #3b6b4c;
+      --accent: #16a34a;
+      --accent-2: #ca8a04;
+      --accent-soft: rgba(22, 163, 74, 0.14);
+      --accent-ink: #ffffff;
+      --good: #15803d;
+      --good-soft: rgba(21, 128, 61, 0.14);
+      --bad: #dc2626;
+      --bad-soft: rgba(220, 38, 38, 0.14);
+      --kw-bg: #fde047;
+      --kw-ink: #143622;
+      --shadow: 0 14px 36px -12px rgba(20, 83, 45, 0.22);
+    }
+
+    /* 3. Tropical Ocean Island (Biển đảo nhiệt đới) */
+    [data-theme="ocean"] {
+      --bg: #e0f7ff;
+      --surface-rgb: 248, 253, 255;
+      --surface-2-rgb: 214, 242, 255;
+      --border: rgba(2, 132, 199, 0.38);
+      --border-inner: rgba(249, 115, 22, 0.22);
+      --text: #0c3547;
+      --text-muted: #2c6d87;
+      --accent: #0284c7;
+      --accent-2: #f97316;
+      --accent-soft: rgba(2, 132, 199, 0.14);
+      --accent-ink: #ffffff;
+      --good: #059669;
+      --good-soft: rgba(5, 150, 105, 0.15);
+      --bad: #dc2626;
+      --bad-soft: rgba(220, 38, 38, 0.15);
+      --kw-bg: #f97316;
+      --kw-ink: #ffffff;
+      --shadow: 0 14px 36px -12px rgba(7, 89, 133, 0.26);
+    }
+
+    /* 4. Pastel Dream (Pastel Mộng Mơ) */
+    [data-theme="pastel"] {
+      --bg: #fff0f6;
+      --surface-rgb: 255, 250, 252;
+      --surface-2-rgb: 252, 231, 243;
+      --border: rgba(219, 39, 119, 0.34);
+      --border-inner: rgba(147, 51, 234, 0.2);
+      --text: #4a213d;
+      --text-muted: #8a5178;
+      --accent: #db2777;
+      --accent-2: #9333ea;
+      --accent-soft: rgba(219, 39, 119, 0.13);
+      --accent-ink: #ffffff;
+      --good: #16a34a;
+      --good-soft: rgba(22, 163, 74, 0.14);
+      --bad: #e11d48;
+      --bad-soft: rgba(225, 29, 72, 0.14);
+      --kw-bg: #f472b6;
+      --kw-ink: #ffffff;
+      --shadow: 0 14px 34px -12px rgba(157, 23, 77, 0.2);
+    }
+
+    /* 5. Minimal Dark (Đêm Tối Giản) */
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --surface-rgb: 15, 23, 42;
+      --surface-2-rgb: 30, 41, 59;
+      --border: rgba(56, 189, 248, 0.36);
+      --border-inner: rgba(250, 204, 21, 0.18);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --accent-ink: #082f49;
+      --good: #34d399;
+      --good-soft: rgba(52, 211, 153, 0.18);
+      --bad: #fb7185;
+      --bad-soft: rgba(251, 113, 133, 0.18);
+      --kw-bg: #38bdf8;
+      --kw-ink: #082f49;
+      --shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.72);
+    }
+
+    /* =========================================================================
+       2. BASE, SCENIC BACKGROUNDS & ANIMATIONS
+       ========================================================================= */
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background-color: var(--bg);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-display { font-family: var(--font-display); }
+
+    #bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: var(--art-opacity, 1);
+      transition: opacity 0.25s ease;
+      overflow: hidden;
+    }
+    .bg-scene { display: none; width: 100%; height: 100%; }
+    [data-theme="starry"] .bg-starry { display: block; }
+    [data-theme="forest"] .bg-forest { display: block; }
+    [data-theme="ocean"] .bg-ocean { display: block; }
+    [data-theme="pastel"] .bg-pastel { display: block; }
+    [data-theme="dark"] .bg-dark { display: block; }
+    #bg-stage svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    @keyframes driftSlow { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(28px); } }
+    @keyframes driftLeft { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(-24px); } }
+    @keyframes floatSoft { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-9px) rotate(4deg); } }
+    @keyframes twinkle { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+    @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+    .anim-drift { animation: driftSlow 20s ease-in-out infinite; }
+    .anim-drift-l { animation: driftLeft 24s ease-in-out infinite; }
+    .anim-float { animation: floatSoft 7s ease-in-out infinite; }
+    .anim-twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+    .anim-sway { transform-origin: bottom center; animation: sway 6s ease-in-out infinite; }
+    body.motion-off .anim-drift,
+    body.motion-off .anim-drift-l,
+    body.motion-off .anim-float,
+    body.motion-off .anim-twinkle,
+    body.motion-off .anim-sway { animation: none !important; }
+
+    /* Art Peek Mode */
+    .app-shell, #mobile-nav, #fab-cluster, #ai-chat-panel { transition: opacity 0.25s ease; }
+    body.art-peek .app-shell,
+    body.art-peek #mobile-nav,
+    body.art-peek #fab-cluster,
+    body.art-peek #ai-chat-panel {
+      opacity: 0.03 !important;
+      pointer-events: none !important;
+    }
+    #peek-banner {
+      display: none;
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid rgba(255,255,255,0.28);
+      backdrop-filter: blur(8px);
+      cursor: pointer;
+    }
+    body.art-peek #peek-banner { display: inline-flex; align-items: center; gap: 8px; }
+
+    /* =========================================================================
+       3. FROSTED GLASS CARDS & ORNATE CORNERS
+       ========================================================================= */
+    .glass-card {
+      position: relative;
+      background: rgba(var(--surface-rgb), var(--glass-alpha));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid var(--border-inner);
+      border-radius: calc(var(--radius) - 5px);
+      pointer-events: none;
+    }
+    .sub-card {
+      background: rgba(var(--surface-2-rgb), calc(var(--glass-alpha) * 0.92));
+      border: 1px solid var(--border-inner);
+      border-radius: var(--radius-sm);
+    }
+    .corner { position: absolute; width: 22px; height: 22px; color: var(--accent); pointer-events: none; opacity: 0.9; }
+    .corner-tl { top: -1px; left: -1px; }
+    .corner-tr { top: -1px; right: -1px; transform: scaleX(-1); }
+    .corner-bl { bottom: -1px; left: -1px; transform: scaleY(-1); }
+    .corner-br { bottom: -1px; right: -1px; transform: scale(-1, -1); }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-ink);
+      font-weight: 700;
+      border: none;
+      box-shadow: 0 6px 18px -6px var(--border);
+      transition: transform 0.12s ease, filter 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-accent:hover { filter: brightness(1.06); }
+    .btn-accent:active { transform: scale(0.97); }
+    .btn-ghost {
+      background: rgba(var(--surface-2-rgb), 0.72);
+      color: var(--text);
+      border: 1px solid var(--border-inner);
+      transition: background 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .btn-active-pill { background: var(--accent-soft) !important; border-color: var(--accent) !important; color: var(--accent) !important; }
+
+    .nav-item {
+      display: flex; align-items: center; gap: 10px; width: 100%;
+      padding: 10px 14px; border-radius: 12px; font-size: 14px; font-weight: 600;
+      color: var(--text-muted); border: 1px solid transparent; transition: all 0.16s ease;
+      text-align: left; cursor: pointer;
+    }
+    .nav-item:hover { color: var(--text); background: var(--accent-soft); }
+    .nav-item.active {
+      color: var(--accent-ink);
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      font-weight: 700;
+    }
+
+    .themed-input {
+      background: rgba(var(--surface-2-rgb), 0.85);
+      border: 1.5px solid var(--border-inner);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 10px 12px;
+      outline: none;
+      width: 100%;
+    }
+    .themed-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .themed-input::placeholder { color: var(--text-muted); opacity: 0.75; }
+
+    .cue-row { padding: 10px 12px; border-radius: 12px; border: 1px solid transparent; cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; }
+    .cue-row:hover { background: var(--accent-soft); }
+    .cue-row.active-cue { background: rgba(var(--surface-2-rgb), 0.88); border-color: var(--accent); }
+    .t-word { display: inline-block; padding: 1px 4px; margin: 1px; border-radius: 6px; transition: background 0.1s ease, transform 0.1s ease; cursor: pointer; }
+    .t-word:hover { background: var(--accent-soft); color: var(--accent); }
+    .t-word.active-word { background: var(--kw-bg); color: var(--kw-ink); font-weight: 800; transform: scale(1.06); }
+    .kw-hl { background: var(--kw-bg); color: var(--kw-ink); padding: 1px 5px; border-radius: 5px; font-weight: 700; }
+
+    .word-blank { padding: 5px 10px; border-radius: 9px; font-size: 13px; font-weight: 700; background: rgba(var(--surface-2-rgb), 0.85); border: 1px solid var(--border-inner); color: var(--text); cursor: pointer; }
+    .word-blank.revealed { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .diff-ok { padding: 2px 7px; border-radius: 6px; background: var(--good-soft); color: var(--good); font-weight: 700; font-size: 13px; }
+    .diff-bad { padding: 2px 7px; border-radius: 6px; background: var(--bad-soft); color: var(--bad); text-decoration: line-through; font-weight: 700; font-size: 13px; }
+
+    .perspective { perspective: 1100px; }
+    .flip-inner { position: relative; width: 100%; min-height: 240px; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .flip-inner.is-flipped { transform: rotateY(180deg); }
+    .flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+    .flip-back { transform: rotateY(180deg); }
+
+    .hm-cell { width: 100%; aspect-ratio: 1; border-radius: 4px; background: rgba(var(--surface-2-rgb), 0.7); border: 1px solid var(--border-inner); }
+    .hm-l1 { background: rgba(74, 222, 128, 0.4); }
+    .hm-l2 { background: rgba(74, 222, 128, 0.72); }
+    .hm-l3 { background: rgba(22, 163, 74, 0.96); }
+
+    /* FAB Cluster & Chat Drawer */
+    #fab-cluster { position: fixed; right: 18px; bottom: 20px; z-index: 42; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .fab-btn { display: inline-flex; align-items: center; gap: 7px; padding: 11px 16px; border-radius: 999px; font-size: 13px; font-weight: 800; box-shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45); }
+    #ai-chat-panel { position: fixed; right: 18px; bottom: 132px; z-index: 45; width: min(370px, calc(100vw - 24px)); height: min(460px, calc(100vh - 175px)); display: flex; flex-direction: column; --glass-alpha: 0.94; }
+    #ai-chat-panel.hidden { display: none; }
+    .chat-msg { max-width: 88%; padding: 9px 12px; border-radius: 14px; font-size: 12.5px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+    .chat-msg-user { align-self: flex-end; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-ink); font-weight: 600; border-bottom-right-radius: 4px; }
+    .chat-msg-ai { align-self: flex-start; background: rgba(var(--surface-2-rgb), 0.92); border: 1px solid var(--border-inner); color: var(--text); border-bottom-left-radius: 4px; white-space: normal; }
+    .chat-msg-ai p { margin: 0 0 6px 0; }
+    .chat-msg-ai p:last-child { margin-bottom: 0; }
+    .chat-hr { border: none; border-top: 1px solid var(--border-inner); margin: 8px 0; }
+    .chat-bullet { display: flex; gap: 6px; margin: 3px 0; align-items: flex-start; }
+    .chat-bullet::before { content: "•"; color: var(--accent); font-weight: 800; line-height: 1.4; }
+
+    /* Spacious letter-slot tiles for Nghe & chép lại */
+    .letter-slots-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; row-gap: 10px; }
+    .letter-word-group { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .letter-slot {
+      min-width: 28px;
+      height: 36px;
+      padding: 0 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      font-family: var(--font-sans);
+      background: rgba(var(--surface-2-rgb), 0.9);
+      border: 1.5px solid var(--border-inner);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .letter-slot:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .letter-slot.filled { background: rgba(var(--surface-2-rgb), 1); border-color: var(--accent); color: var(--text); }
+    .letter-slot.revealed { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .letter-slot.slot-ok { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+    .letter-slot.slot-bad { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+
+    /* Responsive Breakpoint: 820px (Galaxy Tab S9 Portrait = ~800px) */
+    #mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 40;
+      background: rgba(var(--surface-rgb), 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1.5px solid var(--border);
+      padding: 6px 4px calc(env(safe-area-inset-bottom, 6px) + 4px);
+    }
+    @media (max-width: 819px) {
+      #desktop-sidebar { display: none; }
+      #mobile-nav { display: flex; justify-content: space-around; }
+      #main-pad { padding: 12px 12px 98px 12px !important; }
+      #fab-cluster { bottom: 78px; right: 14px; gap: 8px; }
+      .fab-btn { padding: 10px 14px; font-size: 12px; }
+      #ai-chat-panel { right: 12px; left: 12px; bottom: 178px; width: auto; height: min(420px, calc(100vh - 210px)); }
+    }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ==================== 5 SCENIC SVG BACKGROUNDS ==================== -->
+  <div id="bg-stage" aria-hidden="true">
+    <!-- 1. Starry Night -->
+    <div class="bg-scene bg-starry">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="st-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#091533"/>
+            <stop offset="55%" stop-color="#173a7a"/>
+            <stop offset="100%" stop-color="#0d224a"/>
+          </linearGradient>
+          <radialGradient id="st-moon-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffe87c" stop-opacity="0.9"/>
+            <stop offset="45%" stop-color="#f5b93b" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#f5b93b" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#st-sky)"/>
+        <g fill="none" stroke-linecap="round" opacity="0.5">
+          <path d="M-40,260 C180,110 390,340 620,210 C820,100 980,250 1160,170" stroke="#3b73ba" stroke-width="26"/>
+          <path d="M-20,305 C210,165 420,380 650,255 C850,145 1010,295 1190,215" stroke="#78a9de" stroke-width="10"/>
+          <path d="M220,420 C380,250 560,470 790,330 C1000,200 1180,350 1480,230" stroke="#2d5ea6" stroke-width="30"/>
+        </g>
+        <g fill="none" stroke-linecap="round" opacity="0.62" transform="translate(660 310)">
+          <path d="M0,0 m-140,0 a140,85 0 1,1 280,0 a110,65 0 1,1 -220,0 a80,45 0 1,1 160,0" stroke="#6aa0dc" stroke-width="14"/>
+          <path d="M0,0 m-115,0 a115,70 0 1,1 230,0" stroke="#f7d774" stroke-width="6" opacity="0.65"/>
+        </g>
+        <circle cx="1220" cy="175" r="145" fill="url(#st-moon-glow)"/>
+        <path d="M1238,112 A64,64 0 1,0 1238,238 A46,56 0 1,1 1238,112 Z" fill="#ffe675"/>
+        <g class="anim-twinkle">
+          <circle cx="290" cy="160" r="9" fill="#fff5b8"/><circle cx="490" cy="125" r="6" fill="#fff5b8"/>
+          <circle cx="880" cy="145" r="8" fill="#fff5b8"/><circle cx="1010" cy="240" r="5" fill="#fff5b8"/>
+        </g>
+        <path d="M0,690 Q280,580 560,670 T1160,640 T1440,680 L1440,900 L0,900 Z" fill="#10254d"/>
+        <path d="M0,765 Q340,685 690,750 T1440,720 L1440,900 L0,900 Z" fill="#09152e"/>
+        <g fill="#0e2242">
+          <rect x="480" y="715" width="46" height="58"/><polygon points="476,715 503,690 530,715"/>
+          <rect x="545" y="705" width="38" height="68"/><polygon points="541,705 564,682 587,705"/>
+          <rect x="610" y="720" width="54" height="52"/><polygon points="605,720 637,696 669,720"/>
+          <rect x="700" y="660" width="22" height="112"/><polygon points="695,660 711,615 727,660"/>
+          <rect x="760" y="718" width="48" height="55"/><polygon points="755,718 784,695 813,718"/>
+        </g>
+        <g fill="#f7d774">
+          <rect x="492" y="730" width="8" height="11"/><rect x="508" y="730" width="8" height="11"/>
+          <rect x="558" y="720" width="9" height="12"/><rect x="625" y="734" width="9" height="11"/>
+          <rect x="644" y="734" width="9" height="11"/><rect x="774" y="732" width="10" height="11"/>
+        </g>
+        <path d="M120,900 C95,740 135,560 115,380 C105,290 150,210 175,160 C190,230 165,310 198,390 C235,480 205,680 235,900 Z" fill="#07181d"/>
+      </svg>
+    </div>
+
+    <!-- 2. Bright Morning Forest -->
+    <div class="bg-scene bg-forest">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="fr-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#60c3f7"/><stop offset="52%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#fef9c3"/>
+          </linearGradient>
+          <radialGradient id="fr-sun" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fef08a" stop-opacity="1"/><stop offset="50%" stop-color="#fde047" stop-opacity="0.45"/><stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#fr-sky)"/>
+        <circle cx="1120" cy="170" r="170" fill="url(#fr-sun)"/>
+        <circle cx="1120" cy="170" r="62" fill="#fef08a"/>
+        <g fill="#fef9c3" opacity="0.24">
+          <polygon points="1120,170 460,900 640,900"/><polygon points="1120,170 760,900 940,900"/><polygon points="1120,170 1060,900 1240,900"/>
+        </g>
+        <g class="anim-drift" fill="#ffffff" opacity="0.92">
+          <ellipse cx="260" cy="145" rx="95" ry="38"/><ellipse cx="215" cy="158" rx="68" ry="28"/><ellipse cx="325" cy="158" rx="64" ry="26"/>
+        </g>
+        <g class="anim-drift-l" fill="#ffffff" opacity="0.88">
+          <ellipse cx="760" cy="115" rx="82" ry="32"/><ellipse cx="718" cy="128" rx="56" ry="24"/><ellipse cx="810" cy="128" rx="52" ry="22"/>
+        </g>
+        <g class="anim-drift" fill="none" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round" opacity="0.72">
+          <path d="M510,190 Q522,178 534,190 Q546,178 558,190"/><path d="M575,165 Q584,155 593,165 Q602,155 611,165"/><path d="M890,220 Q900,210 910,220 Q920,210 930,220"/>
+        </g>
+        <path d="M0,560 Q320,440 680,545 T1440,515 L1440,900 L0,900 Z" fill="#86efac"/>
+        <path d="M0,625 Q360,520 760,625 T1440,595 L1440,900 L0,900 Z" fill="#4ade80"/>
+        <g>
+          <rect x="112" y="540" width="16" height="140" fill="#78350f"/>
+          <polygon points="120,380 58,545 182,545" fill="#16a34a"/><polygon points="120,440 50,590 190,590" fill="#15803d"/>
+          <rect x="1220" y="530" width="18" height="160" fill="#78350f"/>
+          <polygon points="1229,360 1160,535 1298,535" fill="#16a34a"/><polygon points="1229,425 1152,580 1306,580" fill="#15803d"/>
+          <rect x="336" y="595" width="14" height="90" fill="#854d0e"/><circle cx="343" cy="560" r="56" fill="#4ade80"/><circle cx="315" cy="575" r="40" fill="#22c55e"/>
+          <rect x="1080" y="590" width="16" height="95" fill="#854d0e"/><circle cx="1088" cy="552" r="60" fill="#4ade80"/><circle cx="1122" cy="570" r="42" fill="#22c55e"/>
+        </g>
+        <path d="M0,715 Q420,665 880,725 T1440,695 L1440,900 L0,900 Z" fill="#22c55e"/>
+        <g fill="#b45309" opacity="0.82">
+          <rect x="40" y="685" width="10" height="45" rx="3"/><rect x="115" y="688" width="10" height="45" rx="3"/><rect x="190" y="692" width="10" height="45" rx="3"/>
+          <rect x="30" y="696" width="180" height="7" rx="2"/><rect x="30" y="712" width="180" height="7" rx="2"/>
+        </g>
+        <g>
+          <circle cx="260" cy="775" r="6" fill="#fef08a"/><circle cx="260" cy="775" r="2.5" fill="#f97316"/>
+          <circle cx="980" cy="770" r="6" fill="#fbcfe8"/><circle cx="980" cy="770" r="2.5" fill="#f43f5e"/>
+          <circle cx="1140" cy="790" r="5.5" fill="#fef08a"/><circle cx="1140" cy="790" r="2" fill="#ea580c"/>
+        </g>
+        <g class="anim-float">
+          <ellipse cx="470" cy="610" rx="7" ry="5" fill="#f472b6"/><ellipse cx="480" cy="610" rx="7" ry="5" fill="#fb7185"/>
+          <ellipse cx="950" cy="560" rx="6.5" ry="4.5" fill="#fde047"/><ellipse cx="959" cy="560" rx="6.5" ry="4.5" fill="#fb923c"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- 3. Tropical Ocean Island -->
+    <div class="bg-scene bg-ocean">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="oc-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38bdf8"/><stop offset="55%" stop-color="#bae6fd"/><stop offset="100%" stop-color="#fef3c7"/>
+          </linearGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#oc-sky)"/>
+        <circle cx="1160" cy="175" r="76" fill="#fde047"/><circle cx="1160" cy="175" r="115" fill="#fef08a" opacity="0.35"/>
+        <g class="anim-drift" fill="#ffffff" opacity="0.9"><ellipse cx="300" cy="150" rx="92" ry="34"/><ellipse cx="255" cy="164" rx="62" ry="26"/></g>
+        <g class="anim-drift-l" fill="none" stroke="#0369a1" stroke-width="2.5" stroke-linecap="round"><path d="M620,210 Q632,198 644,210 Q656,198 668,210"/></g>
+        <rect x="0" y="510" width="1440" height="390" fill="#0284c7"/>
+        <path d="M0,550 Q240,520 480,550 T960,550 T1440,550 L1440,900 L0,900 Z" fill="#0ea5e9"/>
+        <g class="anim-drift" transform="translate(880 468)">
+          <path d="M0,45 L72,45 L58,60 L14,60 Z" fill="#7c2d12"/><line x1="36" y1="45" x2="36" y2="0" stroke="#78350f" stroke-width="3"/>
+          <polygon points="38,4 70,40 38,40" fill="#ffffff"/><polygon points="34,12 10,40 34,40" fill="#fef3c7"/>
+        </g>
+        <path d="M0,740 Q280,650 560,725 T980,785 L980,900 L0,900 Z" fill="#fde68a"/>
+        <path d="M120,700 Q260,620 420,695 Z" fill="#4ade80"/>
+        <g class="anim-sway" transform="translate(220 650)">
+          <path d="M0,0 Q-18,-65 -8,-125" fill="none" stroke="#92400e" stroke-width="14" stroke-linecap="round"/>
+          <path d="M-8,-125 Q-65,-145 -95,-105" fill="none" stroke="#16a34a" stroke-width="11" stroke-linecap="round"/>
+          <path d="M-8,-125 Q-35,-168 25,-150" fill="none" stroke="#22c55e" stroke-width="11" stroke-linecap="round"/>
+          <path d="M-8,-125 Q45,-145 78,-102" fill="none" stroke="#16a34a" stroke-width="11" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- 4. Pastel Dream -->
+    <div class="bg-scene bg-pastel">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="ps-sky" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffe4e6"/><stop offset="48%" stop-color="#f5d0fe"/><stop offset="100%" stop-color="#fef3c7"/>
+          </linearGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#ps-sky)"/>
+        <circle cx="1080" cy="220" r="105" fill="#fff7ed" opacity="0.88"/>
+        <g class="anim-drift" fill="#ffffff" opacity="0.78"><ellipse cx="320" cy="195" rx="120" ry="42"/><ellipse cx="260" cy="210" rx="80" ry="30"/></g>
+        <path d="M0,660 Q360,540 720,645 T1440,610 L1440,900 L0,900 Z" fill="#e9d5ff"/>
+        <path d="M0,745 Q420,655 860,745 T1440,715 L1440,900 L0,900 Z" fill="#fbcfe8"/>
+        <g class="anim-float" fill="#f472b6" opacity="0.75">
+          <ellipse cx="240" cy="320" rx="8" ry="4.5" transform="rotate(28 240 320)"/>
+          <ellipse cx="610" cy="210" rx="7" ry="4" transform="rotate(-18 610 210)"/>
+          <ellipse cx="890" cy="410" rx="8.5" ry="4.5" transform="rotate(35 890 410)"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- 5. Minimal Dark -->
+    <div class="bg-scene bg-dark">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="dk-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#090f1d"/><stop offset="65%" stop-color="#172038"/><stop offset="100%" stop-color="#1e293b"/>
+          </linearGradient>
+        </defs>
+        <rect width="1440" height="900" fill="url(#dk-sky)"/>
+        <circle cx="1180" cy="170" r="56" fill="#e2e8f0" opacity="0.92"/>
+        <circle cx="1180" cy="170" r="115" fill="#94a3b8" opacity="0.18"/>
+        <g class="anim-twinkle" fill="#e2e8f0">
+          <circle cx="200" cy="140" r="2.2"/><circle cx="380" cy="210" r="1.8"/><circle cx="540" cy="110" r="2.5"/>
+          <circle cx="760" cy="175" r="2"/><circle cx="940" cy="120" r="2.4"/>
+        </g>
+        <g fill="#0f172a">
+          <rect x="60" y="690" width="90" height="210"/><rect x="170" y="620" width="75" height="280"/>
+          <rect x="265" y="710" width="110" height="190"/><rect x="410" y="650" width="85" height="250"/>
+          <rect x="680" y="640" width="95" height="260"/><rect x="970" y="610" width="90" height="290"/>
+          <rect x="1220" y="640" width="140" height="260"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Art Peek Restore Button -->
+  <button id="peek-banner" type="button">🎨 Đang xem tranh toàn màn hình — bấm hoặc nhấn Esc để quay lại</button>
+
+  <!-- Corner Flourish Symbol -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <defs>
+      <symbol id="flourish" viewBox="0 0 32 32">
+        <path d="M2,16 L2,6 Q2,2 6,2 L16,2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M6,10 Q6,6 10,6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+        <circle cx="5.5" cy="5.5" r="1.6" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[80] hidden px-4 py-2.5 rounded-full text-xs font-bold shadow-xl btn-accent"></div>
+
+  <!-- ==================== APP SHELL ==================== -->
+  <div class="app-shell relative z-10 min-h-screen flex flex-col md:flex-row">
+    <!-- DESKTOP SIDEBAR (>= 820px) -->
+    <aside id="desktop-sidebar" class="w-60 shrink-0 p-4">
+      <div class="glass-card h-full p-4 flex flex-col gap-4 sticky top-4" style="max-height: calc(100vh - 32px);">
+        <svg class="corner corner-tl"><use href="#flourish"/></svg>
+        <svg class="corner corner-br"><use href="#flourish"/></svg>
+        <div class="flex flex-col items-center text-center pt-1 pb-3 border-b" style="border-color: var(--border-inner);">
+          <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-display text-2xl font-bold mb-1.5"
+               style="background: var(--accent-soft); border: 1.5px solid var(--accent); color: var(--accent);">E</div>
+          <h1 class="font-display text-xl font-bold">EnglishMate</h1>
+          <p class="text-[11px] uppercase tracking-widest" style="color: var(--text-muted);">B1–B2 Studio</p>
+        </div>
+        <nav class="flex flex-col gap-1.5 flex-1" id="sidebar-nav">
+          <button type="button" class="nav-item active" data-view="listen"><span>🎧</span><span>Luyện nghe</span></button>
+          <button type="button" class="nav-item" data-view="vocab"><span>🎮</span><span>Luyện từ</span></button>
+          <button type="button" class="nav-item" data-view="notebook"><span>📒</span><span>Sổ từ</span></button>
+          <button type="button" class="nav-item" data-view="writing"><span>✍️</span><span>Luyện viết</span></button>
+          <button type="button" class="nav-item" data-view="profile"><span>👤</span><span>Hồ sơ</span></button>
+        </nav>
+        <button type="button" id="sidebar-theme-btn" class="w-full btn-ghost rounded-xl px-3 py-2 text-xs font-bold flex items-center justify-between">
+          <span>🎨 Giao diện</span>
+          <span id="sidebar-theme-name" style="color: var(--accent);">Đêm đầy sao</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-pad" class="flex-1 min-w-0 flex flex-col p-3 md:p-4 md:pl-0 gap-4">
+      <header class="glass-card px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span style="color: var(--accent);">✦</span>
+          <h2 id="top-title" class="font-display text-base sm:text-lg font-semibold truncate">Luyện nghe</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-peek" class="btn-ghost px-3 py-1.5 rounded-full text-xs font-bold">👁 Xem tranh</button>
+          <button type="button" id="open-theme-btn" class="btn-accent px-3 py-1.5 rounded-full text-xs">🎨 Giao diện</button>
+          <span class="px-2.5 py-1 rounded-full text-xs font-bold" style="background: var(--accent-soft); border: 1px solid var(--border); color: var(--accent);">
+            🔥 <span id="stat-streak">1</span> · LV.<span id="stat-level">1</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- TAB 1: LUYỆN NGHE -->
+      <section id="view-listen" class="flex flex-col gap-4">
+        <div class="glass-card p-4">
+          <svg class="corner corner-tl"><use href="#flourish"/></svg>
+          <svg class="corner corner-tr"><use href="#flourish"/></svg>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="font-display text-lg font-bold">🎧 Luyện nghe</h3>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="btn-load-demo" class="btn-ghost px-3 py-1.5 rounded-xl text-xs font-bold">✨ Nạp mẫu demo</button>
+              <button type="button" id="btn-open-import" class="btn-accent px-3.5 py-1.5 rounded-xl text-xs">+ Thêm bài / Lời thoại</button>
+            </div>
+          </div>
+          <div id="lesson-chips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+          <div class="lg:col-span-6 glass-card p-3 sm:p-4">
+            <div class="relative w-full rounded-xl overflow-hidden bg-black/80" style="aspect-ratio: 16 / 9;">
+              <div id="yt-player-host" class="w-full h-full"></div>
+              <div id="tts-fallback" class="absolute inset-0 flex flex-col items-center justify-center p-4 text-center" style="background: rgba(var(--surface-rgb), 0.94);">
+                <div class="text-3xl mb-2">🎧</div>
+                <p class="text-xs font-semibold mb-3" style="color: var(--text-muted);">Chưa nhúng video YouTube — nghe bằng giọng đọc TTS hoặc thêm link YouTube ở nút <strong>+ Thêm bài / Lời thoại</strong>.</p>
+                <button type="button" id="btn-tts-play" class="btn-accent px-4 py-2 rounded-full text-xs">▶ Nghe câu hiện tại (TTS)</button>
+              </div>
+            </div>
+            <!-- Graceful fallback strip for YouTube Error 153 on mobile WebView -->
+            <div id="yt-fallback-strip" class="mt-2.5 flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl sub-card text-xs">
+              <span style="color: var(--text-muted);">Video bị lỗi 153 trên trình duyệt nhúng?</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <a id="yt-open-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn-ghost px-2.5 py-1 rounded-lg font-bold hidden">Mở trên YouTube ↗</a>
+                <button type="button" id="btn-tts-strip" class="btn-accent px-2.5 py-1 rounded-lg font-bold">▶ Nghe bằng giọng đọc TTS</button>
+              </div>
+            </div>
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1">
+                <button type="button" class="speed-btn btn-ghost px-2 py-1 rounded-lg text-xs font-bold" data-rate="0.75">0.75x</button>
+                <button type="button" class="speed-btn btn-accent px-2 py-1 rounded-lg text-xs font-bold" data-rate="1">1x</button>
+                <button type="button" class="speed-btn btn-ghost px-2 py-1 rounded-lg text-xs font-bold" data-rate="1.25">1.25x</button>
+                <button type="button" class="speed-btn btn-ghost px-2 py-1 rounded-lg text-xs font-bold" data-rate="1.5">1.5x</button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="btn-loop-cue" class="btn-ghost px-2.5 py-1 rounded-lg text-xs font-bold">🔁 Lặp câu</button>
+                <button type="button" id="btn-tts-mini" class="btn-ghost px-2.5 py-1 rounded-lg text-xs font-bold">🔊 TTS</button>
+              </div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t flex items-center gap-3 text-xs" style="border-color: var(--border-inner);">
+              <span class="whitespace-nowrap font-semibold" style="color: var(--text-muted);">Chỉnh lệch phụ đề:</span>
+              <input id="sync-slider" type="range" min="-5" max="5" step="0.1" value="0" class="flex-1 accent-emerald-500" />
+              <span id="sync-val" class="w-11 text-right font-mono font-bold" style="color: var(--accent);">0.0s</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 glass-card p-4 flex flex-col gap-3" style="max-height: 540px;">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b" style="border-color: var(--border-inner);">
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" class="listen-mode-btn btn-accent px-3 py-1.5 rounded-xl text-xs" data-lmode="sub">Phụ đề</button>
+                <button type="button" class="listen-mode-btn btn-ghost px-3 py-1.5 rounded-xl text-xs font-bold" data-lmode="dict">Chép chính tả</button>
+                <button type="button" class="listen-mode-btn btn-ghost px-3 py-1.5 rounded-xl text-xs font-bold" data-lmode="shadow">Shadowing</button>
+              </div>
+              <span id="cur-time-badge" class="font-mono text-xs px-2 py-1 rounded-lg" style="background: var(--accent-soft); color: var(--accent);">0:00</span>
+            </div>
+
+            <div id="lmode-sub" class="flex-1 overflow-y-auto flex flex-col gap-1.5 pr-1"></div>
+
+            <div id="lmode-dict" class="hidden flex-col gap-3 overflow-y-auto">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex gap-1">
+                  <button type="button" class="diff-btn btn-ghost px-2.5 py-1 rounded-lg text-xs font-bold" data-diff="easy">Dễ</button>
+                  <button type="button" class="diff-btn btn-accent px-2.5 py-1 rounded-lg text-xs" data-diff="med">Vừa</button>
+                  <button type="button" class="diff-btn btn-ghost px-2.5 py-1 rounded-lg text-xs font-bold" data-diff="hard">Khó</button>
+                </div>
+                <div class="flex gap-1">
+                  <button type="button" id="dict-prev" class="btn-ghost px-2.5 py-1 rounded-lg text-xs font-bold">← Trước</button>
+                  <button type="button" id="dict-next" class="btn-ghost px-2.5 py-1 rounded-lg text-xs font-bold">Sau →</button>
+                </div>
+              </div>
+              <div id="dict-blanks" class="flex flex-wrap gap-1.5"></div>
+              <textarea id="dict-input" rows="2" class="themed-input text-sm" placeholder="Gõ câu bạn nghe được... (Enter: kiểm tra · Ctrl+Space: gợi ý)"></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <button type="button" id="dict-hint-btn" class="btn-ghost px-3 py-1.5 rounded-xl text-xs font-bold">💡 Gợi ý từ</button>
+                <div class="flex gap-2">
+                  <button type="button" id="dict-show-btn" class="btn-ghost px-3 py-1.5 rounded-xl text-xs font-bold">Xem đáp án</button>
+                  <button type="button" id="dict-check-btn" class="btn-accent px-4 py-1.5 rounded-xl text-xs">Kiểm tra</button>
+                </div>
+              </div>
+              <div id="dict-feedback" class="flex flex-col gap-1.5"></div>
+            </div>
+
+            <div id="lmode-shadow" class="hidden flex-col gap-3 overflow-y-auto">
+              <div class="sub-card p-3.5 flex flex-col gap-2">
+                <div class="text-xs font-bold uppercase" style="color: var(--text-muted);">Câu luyện nói &amp; phiên âm IPA</div>
+                <div id="shadow-sentence" class="font-display text-lg font-bold"></div>
+                <div id="shadow-ipa" class="text-xs font-mono" style="color: var(--accent);"></div>
+                <div id="shadow-vi" class="text-xs" style="color: var(--text-muted);"></div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="shadow-tts-btn" class="btn-accent px-4 py-2 rounded-xl text-xs">▶ Nghe mẫu</button>
+                <button type="button" id="shadow-rec-btn" class="btn-ghost px-4 py-2 rounded-xl text-xs font-bold">🎙️ Ghi âm</button>
+                <button type="button" id="shadow-prev" class="btn-ghost px-3 py-2 rounded-xl text-xs font-bold">←</button>
+                <button type="button" id="shadow-next" class="btn-ghost px-3 py-2 rounded-xl text-xs font-bold">→</button>
+              </div>
+              <audio id="shadow-audio" controls class="hidden w-full h-9"></audio>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: LUYỆN TỪ -->
+      <section id="view-vocab" class="hidden flex-col gap-4">
+        <div class="glass-card p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="font-display text-lg font-bold">🎮 Luyện từ</h3>
+            <span id="game-count-badge" class="text-xs font-bold px-2.5 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent);">0 từ</span>
+          </div>
+          <div class="flex flex-wrap gap-2" id="vocab-subtabs">
+            <button type="button" class="gtab btn-accent px-3.5 py-2 rounded-xl text-xs" data-gtab="srs">🃏 Lật thẻ</button>
+            <button type="button" class="gtab btn-ghost px-3.5 py-2 rounded-xl text-xs font-bold" data-gtab="tf">⚖️ Đúng / Sai</button>
+            <button type="button" class="gtab btn-ghost px-3.5 py-2 rounded-xl text-xs font-bold" data-gtab="type">🎧 Nghe &amp; chép lại</button>
+            <button type="button" class="gtab btn-ghost px-3.5 py-2 rounded-xl text-xs font-bold" data-gtab="sentence">✍️ Đặt câu &amp; chấm chữa</button>
+            <button type="button" class="gtab btn-ghost px-3.5 py-2 rounded-xl text-xs font-bold" data-gtab="quiz">🧠 Trắc nghiệm</button>
+          </div>
+        </div>
+        <div id="game-stage"></div>
+      </section>
+
+      <!-- TAB 3: SỔ TỪ -->
+      <section id="view-notebook" class="hidden flex-col gap-4">
+        <div class="glass-card p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="font-display text-xl font-bold">📒 Sổ từ (<span id="nb-count">0</span>)</h3>
+            <button type="button" id="nb-add-btn" class="btn-accent px-3.5 py-1.5 rounded-xl text-xs">+ Note từ mới</button>
+          </div>
+          <input id="nb-search" type="text" class="themed-input text-sm mb-3" placeholder="Tìm từ tiếng Anh, nghĩa tiếng Việt..." />
+          <div id="nb-list" class="flex flex-col gap-3"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: LUYỆN VIẾT -->
+      <section id="view-writing" class="hidden flex-col gap-4">
+        <div class="glass-card p-4 sm:p-5">
+          <h3 class="font-display text-xl font-bold mb-3">✍️ Luyện viết &amp; Paraphrase</h3>
+          <div class="flex flex-wrap gap-2 mb-4" id="write-tabs"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="sub-card p-4 flex flex-col gap-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--accent);">Đề bài (Tiếng Việt)</div>
+              <p id="write-vi" class="font-display text-lg font-semibold leading-relaxed"></p>
+              <p class="text-xs" style="color: var(--text-muted);">Bản nháp tự động lưu trên trình duyệt của bạn.</p>
+            </div>
+            <div class="flex flex-col gap-2.5">
+              <textarea id="write-ta" rows="6" class="themed-input text-sm" placeholder="Viết hoặc paraphrase câu bên trái bằng tiếng Anh..."></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-semibold" style="color: var(--text-muted);">Số từ: <strong id="write-words">0</strong></span>
+                <div class="flex gap-2">
+                  <button type="button" id="write-sample-btn" class="btn-ghost px-3.5 py-2 rounded-xl text-xs font-bold">Xem câu mẫu</button>
+                  <button type="button" id="write-save-btn" class="btn-accent px-4 py-2 rounded-xl text-xs">Lưu (+5 EXP)</button>
+                </div>
+              </div>
+              <div id="write-sample-box" class="hidden sub-card p-3 text-xs"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: HỒ SƠ -->
+      <section id="view-profile" class="hidden flex-col gap-4">
+        <div class="glass-card p-4 sm:p-5 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-display text-xl font-bold">👤 Hồ sơ học tập</h3>
+              <p id="prof-xp-text" class="text-xs mt-0.5" style="color: var(--text-muted);">0 EXP</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="prof-level" class="px-3 py-1 rounded-full text-sm font-extrabold" style="background: var(--accent-soft); color: var(--accent);">LV.1</span>
+              <span class="px-3 py-1 rounded-full text-sm font-extrabold" style="background: var(--accent-soft); color: var(--accent);">🔥 <span id="prof-streak">1</span></span>
+            </div>
+          </div>
+          <div class="w-full h-3 rounded-full overflow-hidden sub-card">
+            <div id="prof-xp-bar" class="h-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-2));"></div>
+          </div>
+          <div>
+            <div class="text-xs font-bold mb-2" style="color: var(--text-muted);">Hoạt động 12 tuần gần đây</div>
+            <div id="prof-heatmap" class="grid grid-cols-12 gap-1"></div>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2 border-t" style="border-color: var(--border-inner);">
+            <button type="button" id="prof-export" class="btn-accent px-4 py-2 rounded-xl text-xs">⬇ Sao lưu dữ liệu (JSON)</button>
+            <label class="btn-ghost px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+              ⬆ Khôi phục từ JSON
+              <input id="prof-import" type="file" accept="application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== MOBILE / TAB S9 BOTTOM NAV (< 820px) ==================== -->
+  <nav id="mobile-nav" aria-label="Điều hướng">
+    <button type="button" class="mnav-btn flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-bold" data-view="listen" style="color: var(--accent);">
+      <span class="text-lg">🎧</span><span>Luyện nghe</span>
+    </button>
+    <button type="button" class="mnav-btn flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-bold" data-view="vocab" style="color: var(--text-muted);">
+      <span class="text-lg">🎮</span><span>Luyện từ</span>
+    </button>
+    <button type="button" class="mnav-btn flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-bold" data-view="notebook" style="color: var(--text-muted);">
+      <span class="text-lg">📒</span><span>Sổ từ</span>
+    </button>
+    <button type="button" class="mnav-btn flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-bold" data-view="writing" style="color: var(--text-muted);">
+      <span class="text-lg">✍️</span><span>Luyện viết</span>
+    </button>
+    <button type="button" class="mnav-btn flex flex-col items-center gap-0.5 px-2 py-1 text-[10px] font-bold" data-view="profile" style="color: var(--text-muted);">
+      <span class="text-lg">👤</span><span>Hồ sơ</span>
+    </button>
+  </nav>
+
+  <!-- ==================== FLOATING ACTION CLUSTER ==================== -->
+  <div id="fab-cluster">
+    <button id="fab-chat" class="btn-ghost fab-btn" type="button" title="Hỏi đáp Gemini">
+      <span>💬</span><span>Hỏi đáp Gemini</span>
+    </button>
+    <button id="fab-note" class="btn-accent fab-btn" type="button" title="Ghi chú từ mới">
+      <span>＋</span><span>Note từ mới</span>
+    </button>
+  </div>
+
+  <!-- ==================== TOGGLEABLE GEMINI AI CHAT DRAWER ==================== -->
+  <aside id="ai-chat-panel" class="glass-card hidden p-3.5 gap-2.5" aria-label="Hỏi đáp Gemini">
+    <svg class="corner corner-tl"><use href="#flourish"/></svg>
+    <svg class="corner corner-tr"><use href="#flourish"/></svg>
+    <div class="flex items-center justify-between pb-2 border-b" style="border-color: var(--border-inner);">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="w-7 h-7 rounded-full flex items-center justify-center text-sm" style="background: var(--accent-soft); color: var(--accent);">✨</span>
+        <div class="min-w-0">
+          <h3 class="font-display text-sm font-bold leading-tight truncate">Hỏi đáp Gemini</h3>
+          <p class="text-[10px] truncate" style="color: var(--text-muted);">Gia sư B1–B2 trực tiếp</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1">
+        <button type="button" id="chat-clear-btn" class="btn-ghost px-2 py-1 rounded-lg text-[11px] font-bold">Xóa</button>
+        <button type="button" id="chat-close-btn" class="btn-ghost w-7 h-7 rounded-full text-xs font-bold">✕</button>
+      </div>
+    </div>
+    <div id="chat-messages" class="flex-1 overflow-y-auto flex flex-col gap-2 pr-1">
+      <div class="chat-msg chat-msg-ai">Chào bạn! Mình là gia sư Gemini của EnglishMate. Bạn muốn hỏi ngữ pháp, phân biệt từ vựng B1–B2 hay luyện viết câu thì cứ nhắn nhé! ✨</div>
+    </div>
+    <div class="flex flex-wrap gap-1.5">
+      <button type="button" class="chat-chip btn-ghost px-2.5 py-1 rounded-full text-[11px] font-semibold" data-q="Phân biệt cách dùng 'affect' và 'effect' dễ nhớ nhất.">Phân biệt từ này</button>
+      <button type="button" class="chat-chip btn-ghost px-2.5 py-1 rounded-full text-[11px] font-semibold" data-q="Cho mình 3 câu ví dụ trình độ B2 dùng từ 'resilient' kèm dịch tiếng Việt.">Cho 3 ví dụ B2</button>
+      <button type="button" class="chat-chip btn-ghost px-2.5 py-1 rounded-full text-[11px] font-semibold" data-q="Giải thích ngắn gọn cách phân biệt Present Perfect và Past Simple.">Giải thích ngữ pháp</button>
+    </div>
+    <form id="chat-form" class="flex items-center gap-1.5 pt-1 border-t" style="border-color: var(--border-inner);">
+      <input id="chat-input" type="text" class="themed-input text-xs py-2" placeholder="Nhập câu hỏi tiếng Anh..." autocomplete="off" />
+      <button id="chat-send-btn" type="submit" class="btn-accent px-3.5 py-2 rounded-xl text-xs shrink-0">Gửi</button>
+    </form>
+  </aside>
+
+  <!-- ==================== MODAL: QUICK NOTE NEW WORD ==================== -->
+  <div id="note-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(2, 6, 23, 0.58); backdrop-filter: blur(5px);">
+    <div class="glass-card w-full max-w-md p-5 max-h-[90vh] overflow-y-auto" style="--glass-alpha: 0.94;">
+      <svg class="corner corner-tl"><use href="#flourish"/></svg>
+      <svg class="corner corner-br"><use href="#flourish"/></svg>
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display text-xl font-bold">📝 Ghi chú từ mới</h3>
+        <button type="button" id="close-note-modal" class="btn-ghost w-8 h-8 rounded-full text-sm font-bold">✕</button>
+      </div>
+      <div class="flex flex-col gap-3">
+        <div>
+          <label class="text-[11px] font-bold uppercase mb-1 block" style="color: var(--text-muted);">Từ tiếng Anh *</label>
+          <div class="flex gap-2">
+            <input id="nm-word" type="text" class="themed-input text-sm flex-1" placeholder="vd: resilient" />
+            <button id="nm-ai-fill" type="button" class="btn-accent px-3 py-2 rounded-xl text-xs whitespace-nowrap shrink-0">✨ Tự điền bằng Gemini</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="text-[11px] font-bold uppercase mb-1 block" style="color: var(--text-muted);">Từ loại</label>
+            <select id="nm-pos" class="themed-input text-sm">
+              <option value="n">n (Danh từ)</option><option value="v">v (Động từ)</option>
+              <option value="adj">adj (Tính từ)</option><option value="adv">adv (Trạng từ)</option>
+              <option value="phrase">phrase (Cụm từ)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold uppercase mb-1 block" style="color: var(--text-muted);">Phiên âm IPA</label>
+            <input id="nm-ipa" type="text" class="themed-input text-sm" placeholder="/rɪˈzɪl.jənt/" />
+          </div>
+        </div>
+        <div>
+          <label class="text-[11px] font-bold uppercase mb-1 block" style="color: var(--text-muted);">Nghĩa tiếng Việt *</label>
+          <input id="nm-vi" type="text" class="themed-input text-sm" placeholder="vd: kiên cường, dễ phục hồi" />
+        </div>
+        <div>
+          <label class="text-[11px] font-bold uppercase mb-1 block" style="color: var(--text-muted);">Câu ví dụ</label>
+          <textarea id="nm-ex" rows="2" class="themed-input text-sm" placeholder="vd: She remained resilient despite the setbacks."></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" id="nm-cancel" class="btn-ghost px-4 py-2 rounded-xl text-xs font-bold">Hủy</button>
+          <button type="button" id="nm-save" class="btn-accent px-5 py-2 rounded-xl text-xs">Lưu từ (+5 EXP)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: IMPORT YOUTUBE / SUBTITLES ==================== -->
+  <div id="import-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(2, 6, 23, 0.58); backdrop-filter: blur(5px);">
+    <div class="glass-card w-full max-w-xl p-5 max-h-[90vh] overflow-y-auto" style="--glass-alpha: 0.94;">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display text-xl font-bold">+ Thêm bài / Lời thoại</h3>
+        <button type="button" id="close-import-modal" class="btn-ghost w-8 h-8 rounded-full text-sm font-bold">✕</button>
+      </div>
+      <div class="flex flex-col gap-3">
+        <input id="imp-title" type="text" class="themed-input text-sm" placeholder="Tên bài nghe (để trống sẽ tự đặt)..." />
+        <div class="flex flex-wrap sm:flex-nowrap gap-2">
+          <input id="imp-url" type="text" class="themed-input text-sm flex-1" placeholder="Dán link YouTube (watch?v=, youtu.be/, shorts/)..." />
+          <button type="button" id="imp-auto-sub" class="btn-accent px-3.5 py-2 rounded-xl text-xs whitespace-nowrap shrink-0">✨ Tự lấy phụ đề</button>
+        </div>
+        <div id="imp-sub-status" class="text-[11px] font-semibold hidden" style="color: var(--accent);"></div>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="imp-demo" class="btn-ghost px-4 py-2 rounded-xl text-xs font-bold">✨ Nạp mẫu demo</button>
+          <button type="button" id="imp-save" class="btn-accent px-5 py-2 rounded-xl text-xs">Tự lấy &amp; Lưu bài</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: STUDIO GIAO DIỆN ==================== -->
+  <div id="theme-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background: rgba(2, 6, 23, 0.58); backdrop-filter: blur(5px);">
+    <div class="glass-card w-full max-w-2xl p-5 max-h-[90vh] overflow-y-auto" style="--glass-alpha: 0.94;">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-2xl font-bold">🎨 Giao diện</h3>
+        <button type="button" id="close-theme-btn" class="btn-ghost w-8 h-8 rounded-full text-sm font-bold">✕</button>
+      </div>
+      <div id="theme-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4"></div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t" style="border-color: var(--border-inner);">
+        <label class="flex flex-col gap-1.5 text-xs font-bold">
+          <span>Độ mờ khung / thẻ kính: <strong id="lbl-glass" style="color: var(--accent);">78%</strong></span>
+          <input id="slider-glass" type="range" min="0.2" max="0.95" step="0.01" value="0.78" class="accent-emerald-500" />
+        </label>
+        <label class="flex flex-col gap-1.5 text-xs font-bold">
+          <span>Độ rõ hình nền: <strong id="lbl-art" style="color: var(--accent);">100%</strong></span>
+          <input id="slider-art" type="range" min="0.35" max="1" step="0.01" value="1" class="accent-emerald-500" />
+        </label>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-4 mt-3 border-t" style="border-color: var(--border-inner);">
+        <div class="flex items-center gap-2 text-xs font-bold">
+          <span>Chuyển động nền:</span>
+          <button type="button" id="btn-motion-on" class="btn-accent px-3 py-1 rounded-lg text-xs">Động</button>
+          <button type="button" id="btn-motion-off" class="btn-ghost px-3 py-1 rounded-lg text-xs">Tĩnh</button>
+        </div>
+        <button type="button" id="btn-modal-peek" class="btn-ghost px-3.5 py-1.5 rounded-xl text-xs font-bold">👁 Xem tranh toàn màn hình</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const $ = id => document.getElementById(id);
+      const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9']/g, '');
+
+      /* Safe Markdown renderer: escapes HTML first, then converts **bold**, *italic*, --- rules & bullets */
+      function renderMarkdown(text) {
+        const lines = esc(String(text || '')).split('\n');
+        const out = [];
+        lines.forEach(raw => {
+          const line = raw.trim();
+          if (!line) { out.push('<div class="h-1.5"></div>'); return; }
+          if (/^-{3,}$/.test(line)) { out.push('<hr class="chat-hr" />'); return; }
+          let formatted = line
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            .replace(/(^|[^\*])\*([^\s\*][^\*]*?)\*/g, '$1<em>$2</em>');
+          if (/^(\*|-)\s+/.test(formatted)) {
+            out.push(`<div class="chat-bullet"><span>${formatted.replace(/^(\*|-)\s+/, '')}</span></div>`);
+          } else {
+            out.push(`<p>${formatted}</p>`);
+          }
+        });
+        return out.join('');
+      }
+      const todayISO = () => {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      };
+
+      function toast(msg) {
+        const el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(el._tm);
+        el._tm = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function speak(text, rate = 1) {
+        try {
+          if (!('speechSynthesis' in window)) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'en-US';
+          u.rate = rate;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+
+      /* ================= SEED DATA ================= */
+      const THEMES = [
+        { id: 'starry', name: 'Đêm đầy sao', sub: 'Van Gogh · Trăng lưỡi liềm · Làng đêm', swatch: 'linear-gradient(135deg,#091533,#173a7a,#f7d774)' },
+        { id: 'forest', name: 'Rừng cây ban mai', sub: 'Nắng sáng · Mây trắng · Chim bay · Hoa dại', swatch: 'linear-gradient(135deg,#60c3f7,#86efac,#fef08a)' },
+        { id: 'ocean', name: 'Biển đảo nhiệt đới', sub: 'Sóng xanh · Đảo cọ · Thuyền buồm', swatch: 'linear-gradient(135deg,#38bdf8,#0ea5e9,#fde68a)' },
+        { id: 'pastel', name: 'Pastel Mộng Mơ', sub: 'Đào oải hương · Hoa anh đào rơi', swatch: 'linear-gradient(135deg,#ffe4e6,#f5d0fe,#fef3c7)' },
+        { id: 'dark', name: 'Đêm Tối Giản', sub: 'Trời sao · Bóng thành phố về đêm', swatch: 'linear-gradient(135deg,#090f1d,#1e293b,#38bdf8)' }
+      ];
+
+      const DEMO_LESSONS = [
+        {
+          id: 'l-habits',
+          title: 'Building Better Habits (B1)',
+          videoId: 'PZ7lDrwYdZc',
+          cues: [
+            { start: 0, text: 'Small daily improvements lead to remarkable results over time.', vi: 'Những cải thiện nhỏ mỗi ngày tạo ra kết quả đáng kinh ngạc theo thời gian.', ipa: 'smɔːl ˈdeɪli ɪmˈpruːvmənts liːd tuː rɪˈmɑːkəbl rɪˈzʌlts ˈəʊvə taɪm' },
+            { start: 5, text: 'Focus on consistency rather than perfection when learning English.', vi: 'Hãy tập trung vào sự đều đặn hơn là sự hoàn hảo khi học tiếng Anh.', ipa: 'ˈfəʊkəs ɒn kənˈsɪstənsi ˈrɑːðə ðæn pəˈfekʃn wen ˈlɜːnɪŋ ˈɪŋɡlɪʃ' },
+            { start: 10, text: 'Ten minutes of active listening beats hours of passive scrolling.', vi: 'Mười phút nghe chủ động thắng xa hàng giờ lướt màn hình thụ động.', ipa: 'ten ˈmɪnɪts ɒv ˈæktɪv ˈlɪsnɪŋ biːts ˈaʊəz ɒv ˈpæsɪv ˈskrəʊlɪŋ' }
+          ]
+        },
+        {
+          id: 'l-story',
+          title: 'The Art of Storytelling (B2)',
+          videoId: '',
+          cues: [
+            { start: 0, text: 'Great stories stay with us because they spark genuine emotion.', vi: 'Những câu chuyện hay ở lại với ta vì chúng khơi dậy cảm xúc chân thật.', ipa: 'ɡreɪt ˈstɔːriz steɪ wɪð ʌs bɪˈkɒz ðeɪ spɑːk ˈdʒenjuɪn ɪˈməʊʃn' },
+            { start: 5, text: 'Vivid details help listeners clearly picture the entire scene.', vi: 'Chi tiết sống động giúp người nghe hình dung rõ cả khung cảnh.', ipa: 'ˈvɪvɪd ˈdiːteɪlz help ˈlɪsnəz ˈklɪəli ˈpɪktʃə ði ɪnˈtaɪə siːn' }
+          ]
+        }
+      ];
+
+      const SEED_VOCAB = [
+        { id: 'v1', word: 'consistency', pos: 'n', ipa: '/kənˈsɪs.tən.si/', vi: 'sự kiên trì, đều đặn', example: 'Focus on consistency rather than perfection when learning English.', date: todayISO(), interval: 1, ease: 2.5, reps: 0, dueAt: Date.now() - 1000 },
+        { id: 'v2', word: 'remarkable', pos: 'adj', ipa: '/rɪˈmɑː.kə.bəl/', vi: 'đáng kinh ngạc, nổi bật', example: 'Small daily improvements lead to remarkable results over time.', date: todayISO(), interval: 1, ease: 2.5, reps: 0, dueAt: Date.now() - 1000 },
+        { id: 'v3', word: 'resilient', pos: 'adj', ipa: '/rɪˈzɪl.jənt/', vi: 'kiên cường, dễ phục hồi', example: 'She remained resilient despite all the unexpected setbacks.', date: todayISO(), interval: 1, ease: 2.5, reps: 0, dueAt: Date.now() - 1000 },
+        { id: 'v4', word: 'effortless', pos: 'adj', ipa: '/ˈef.ət.ləs/', vi: 'nhẹ nhàng, không tốn sức', example: 'With regular practice, speaking English feels effortless.', date: todayISO(), interval: 1, ease: 2.5, reps: 0, dueAt: Date.now() - 1000 },
+        { id: 'v5', word: 'vivid', pos: 'adj', ipa: '/ˈvɪv.ɪd/', vi: 'sống động, rõ nét', example: 'Vivid details help listeners clearly picture the scene.', date: todayISO(), interval: 1, ease: 2.5, reps: 0, dueAt: Date.now() - 1000 },
+        { id: 'v6', word: 'genuine', pos: 'adj', ipa: '/ˈdʒen.ju.ɪn/', vi: 'chân thật, thật lòng', example: 'Great stories stay with us because they spark genuine emotion.', date: todayISO(), interval: 1, ease: 2.5, reps: 0, dueAt: Date.now() - 1000 },
+        { id: 'v7', word: 'prioritize', pos: 'v', ipa: '/praɪˈɒr.ɪ.taɪz/', vi: 'ưu tiên, đặt lên hàng đầu', example: 'You should prioritize listening comprehension before memorizing rare words.', date: todayISO(), interval: 1, ease: 2.5, reps: 0, dueAt: Date.now() - 1000 },
+        { id: 'v8', word: 'confidence', pos: 'n', ipa: '/ˈkɒn.fɪ.dəns/', vi: 'sự tự tin', example: 'Every word you practice today builds confidence for tomorrow.', date: todayISO(), interval: 1, ease: 2.5, reps: 0, dueAt: Date.now() - 1000 }
+      ];
+
+      const WRITE_PROMPTS = [
+        { id: 'w1', title: 'Thói quen học tập', vi: 'Những cải thiện nhỏ mỗi ngày tạo nên kết quả đáng kinh ngạc theo thời gian.', sample: 'Small daily improvements lead to remarkable results over time.' },
+        { id: 'w2', title: 'Học trực tuyến', vi: 'Học trực tuyến mang lại sự linh hoạt nhưng đòi hỏi tính tự giác cao.', sample: 'Online learning offers great flexibility, yet it requires strong self-discipline.' },
+        { id: 'w3', title: 'Kể chuyện', vi: 'Những chi tiết sống động giúp người nghe dễ dàng hình dung bối cảnh.', sample: 'Vivid details help listeners easily picture the scene.' }
+      ];
+
+      /* ================= STATE ================= */
+      const LS_KEY = 'englishmate_studio_v8';
+      let stored = {};
+      try { stored = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch (e) {}
+      let state = {
+        theme: stored.theme || 'starry',
+        glassAlpha: stored.glassAlpha != null ? stored.glassAlpha : 0.78,
+        artOpacity: stored.artOpacity != null ? stored.artOpacity : 1,
+        motion: stored.motion !== false,
+        lessons: Array.isArray(stored.lessons) && stored.lessons.length ? stored.lessons : DEMO_LESSONS,
+        vocab: Array.isArray(stored.vocab) && stored.vocab.length ? stored.vocab : SEED_VOCAB,
+        xp: stored.xp || 0,
+        streak: stored.streak || 1,
+        activity: stored.activity || { [todayISO()]: 1 },
+        writingDrafts: stored.writingDrafts || {}
+      };
+      function saveState() { try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} }
+      function addXP(amt) {
+        state.xp = (state.xp || 0) + amt;
+        const d = todayISO();
+        state.activity = state.activity || {};
+        state.activity[d] = (state.activity[d] || 0) + 1;
+        saveState();
+        updateHeader();
+      }
+      function updateHeader() {
+        $('stat-streak').textContent = state.streak || 1;
+        $('stat-level').textContent = Math.floor((state.xp || 0) / 100) + 1;
+      }
+
+      /* ================= NAVIGATION ================= */
+      const TITLES = { listen: 'Luyện nghe', vocab: 'Luyện từ', notebook: 'Sổ từ', writing: 'Luyện viết', profile: 'Hồ sơ' };
+      function switchView(v) {
+        if (!TITLES[v]) return;
+        Object.keys(TITLES).forEach(k => {
+          const sec = $('view-' + k);
+          if (sec) sec.classList.toggle('hidden', k !== v);
+          if (sec && k === v) sec.classList.add('flex');
+        });
+        document.querySelectorAll('#sidebar-nav .nav-item').forEach(b => b.classList.toggle('active', b.getAttribute('data-view') === v));
+        document.querySelectorAll('.mnav-btn').forEach(b => { b.style.color = b.getAttribute('data-view') === v ? 'var(--accent)' : 'var(--text-muted)'; });
+        $('top-title').textContent = TITLES[v];
+        if (v === 'vocab') renderGameStage();
+        if (v === 'notebook') renderNotebook();
+        if (v === 'writing') renderWriting();
+        if (v === 'profile') renderProfile();
+      }
+      document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => switchView(b.getAttribute('data-view')));
+
+      /* ================= THEME STUDIO ================= */
+      function applyTheme() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.documentElement.style.setProperty('--glass-alpha', String(state.glassAlpha));
+        document.documentElement.style.setProperty('--art-opacity', String(state.artOpacity));
+        document.body.classList.toggle('motion-off', !state.motion);
+        const found = THEMES.find(t => t.id === state.theme);
+        $('sidebar-theme-name').textContent = found ? found.name : state.theme;
+        $('slider-glass').value = state.glassAlpha;
+        $('lbl-glass').textContent = Math.round(state.glassAlpha * 100) + '%';
+        $('slider-art').value = state.artOpacity;
+        $('lbl-art').textContent = Math.round(state.artOpacity * 100) + '%';
+        $('btn-motion-on').className = state.motion ? 'btn-accent px-3 py-1 rounded-lg text-xs' : 'btn-ghost px-3 py-1 rounded-lg text-xs';
+        $('btn-motion-off').className = !state.motion ? 'btn-accent px-3 py-1 rounded-lg text-xs' : 'btn-ghost px-3 py-1 rounded-lg text-xs';
+        renderThemeGrid();
+      }
+      function renderThemeGrid() {
+        $('theme-grid').innerHTML = THEMES.map(t => `
+          <button type="button" data-pick="${t.id}" class="sub-card p-3 text-left transition-all ${t.id === state.theme ? 'ring-2' : ''}"
+                  style="--tw-ring-color: var(--accent); border-color: ${t.id === state.theme ? 'var(--accent)' : 'var(--border-inner)'};">
+            <div class="w-full h-14 rounded-lg mb-2 border border-black/10" style="background:${t.swatch};"></div>
+            <div class="font-display font-bold text-sm">${esc(t.name)}</div>
+            <div class="text-[11px]" style="color: var(--text-muted);">${esc(t.sub)}</div>
+          </button>
+        `).join('');
+        $('theme-grid').querySelectorAll('[data-pick]').forEach(b => {
+          b.onclick = () => { state.theme = b.getAttribute('data-pick'); saveState(); applyTheme(); toast('Đã đổi giao diện!'); };
+        });
+      }
+      $('open-theme-btn').onclick = $('sidebar-theme-btn').onclick = () => { $('theme-modal').classList.remove('hidden'); $('theme-modal').classList.add('flex'); };
+      $('close-theme-btn').onclick = () => { $('theme-modal').classList.add('hidden'); $('theme-modal').classList.remove('flex'); };
+      $('slider-glass').oninput = e => {
+        state.glassAlpha = parseFloat(e.target.value);
+        document.documentElement.style.setProperty('--glass-alpha', String(state.glassAlpha));
+        $('lbl-glass').textContent = Math.round(state.glassAlpha * 100) + '%';
+        saveState();
+      };
+      $('slider-art').oninput = e => {
+        state.artOpacity = parseFloat(e.target.value);
+        document.documentElement.style.setProperty('--art-opacity', String(state.artOpacity));
+        $('lbl-art').textContent = Math.round(state.artOpacity * 100) + '%';
+        saveState();
+      };
+      $('btn-motion-on').onclick = () => { state.motion = true; saveState(); applyTheme(); };
+      $('btn-motion-off').onclick = () => { state.motion = false; saveState(); applyTheme(); };
+      $('btn-peek').onclick = $('btn-modal-peek').onclick = () => {
+        $('theme-modal').classList.add('hidden'); $('theme-modal').classList.remove('flex');
+        document.body.classList.add('art-peek');
+      };
+      $('peek-banner').onclick = () => document.body.classList.remove('art-peek');
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          document.body.classList.remove('art-peek');
+          $('theme-modal').classList.add('hidden');
+          $('note-modal').classList.add('hidden');
+          $('import-modal').classList.add('hidden');
+          $('ai-chat-panel').classList.add('hidden');
+        }
+      });
+
+      /* ================= QUICK NOTE POPUP & GEMINI AUTO-FILL ================= */
+      function openNoteModal(word = '', ex = '') {
+        $('nm-word').value = word;
+        $('nm-vi').value = '';
+        $('nm-ipa').value = '';
+        $('nm-ex').value = ex;
+        $('note-modal').classList.remove('hidden');
+        $('note-modal').classList.add('flex');
+        setTimeout(() => (word ? $('nm-vi') : $('nm-word')).focus(), 50);
+      }
+      function closeNoteModal() { $('note-modal').classList.add('hidden'); $('note-modal').classList.remove('flex'); }
+      $('fab-note').onclick = () => openNoteModal();
+      $('nb-add-btn').onclick = () => openNoteModal();
+      $('close-note-modal').onclick = $('nm-cancel').onclick = closeNoteModal;
+
+      $('nm-ai-fill').onclick = async () => {
+        const w = $('nm-word').value.trim();
+        if (!w) return toast('Hãy nhập từ tiếng Anh trước nhé!');
+        const btn = $('nm-ai-fill');
+        const orig = btn.innerHTML;
+        btn.disabled = true; btn.innerHTML = '⏳ Đang điền...';
+        try {
+          const apiKey = "";
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+          const payload = {
+            contents: [{ parts: [{ text: `Cung cấp thông tin từ vựng tiếng Anh cho từ/cụm từ: "${w}". Trả về JSON gồm: ipa, pos (chỉ chọn: n, v, adj, adv, phrase), vi (nghĩa tiếng Việt ngắn gọn), example (1 câu ví dụ tự nhiên B1-B2).` }] }],
+            generationConfig: {
+              responseMimeType: "application/json",
+              responseSchema: {
+                type: "OBJECT",
+                properties: { ipa: { type: "STRING" }, pos: { type: "STRING" }, vi: { type: "STRING" }, example: { type: "STRING" } },
+                required: ["ipa", "pos", "vi", "example"]
+              }
+            }
+          };
+          const r = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const res = await r.json();
+          const data = JSON.parse(res.candidates[0].content.parts[0].text);
+          if (data.ipa) $('nm-ipa').value = data.ipa;
+          if (data.vi) $('nm-vi').value = data.vi;
+          if (data.example) $('nm-ex').value = data.example;
+          const p = String(data.pos || '').toLowerCase();
+          $('nm-pos').value = p.includes('adj') ? 'adj' : p.includes('adv') ? 'adv' : (p.includes('verb') || p === 'v') ? 'v' : p.includes('phrase') ? 'phrase' : 'n';
+          toast(`✨ Gemini đã tự điền cho "${w}"!`);
+        } catch (err) {
+          toast('Không kết nối được Gemini, bạn có thể nhập tay nhé.');
+        } finally {
+          btn.disabled = false; btn.innerHTML = orig;
+        }
+      };
+
+      $('nm-save').onclick = () => {
+        const w = $('nm-word').value.trim();
+        const vi = $('nm-vi').value.trim();
+        if (!w || !vi) return toast('Vui lòng nhập Từ tiếng Anh và Nghĩa tiếng Việt!');
+        state.vocab.unshift({
+          id: 'v-' + Date.now(), word: w, pos: $('nm-pos').value, vi,
+          ipa: $('nm-ipa').value.trim(), example: $('nm-ex').value.trim(),
+          date: todayISO(), interval: 1, ease: 2.5, reps: 0, dueAt: Date.now()
+        });
+        addXP(5); closeNoteModal(); toast(`Đã lưu "${w}" vào Sổ từ! (+5 EXP)`);
+        if (!$('view-notebook').classList.contains('hidden')) renderNotebook();
+        if (!$('view-vocab').classList.contains('hidden')) renderGameStage();
+      };
+
+      /* ================= TOGGLEABLE GEMINI AI CHAT ================= */
+      let chatHistory = [];
+      const chatPanel = $('ai-chat-panel');
+      const chatMessages = $('chat-messages');
+      function appendChatMsg(role, text) {
+        const div = document.createElement('div');
+        div.className = 'chat-msg ' + (role === 'user' ? 'chat-msg-user' : 'chat-msg-ai');
+        if (role === 'user') div.textContent = text;
+        else div.innerHTML = renderMarkdown(text);
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        return div;
+      }
+      async function sendChatPrompt(text) {
+        const q = String(text || '').trim();
+        if (!q) return;
+        appendChatMsg('user', q);
+        $('chat-input').value = '';
+        chatHistory.push({ role: 'user', parts: [{ text: q }] });
+        const loadingEl = appendChatMsg('model', '⏳ Gemini đang suy nghĩ...');
+        $('chat-send-btn').disabled = true;
+        try {
+          const apiKey = "";
+          const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+          const payload = {
+            contents: chatHistory,
+            systemInstruction: { parts: [{ text: 'Bạn là gia sư tiếng Anh thân thiện trong ứng dụng EnglishMate (trình độ B1-B2). Trả lời ngắn gọn, dễ hiểu bằng tiếng Việt kèm ví dụ tiếng Anh.' }] }
+          };
+          const r = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const res = await r.json();
+          const reply = res.candidates[0].content.parts[0].text;
+          loadingEl.innerHTML = renderMarkdown(reply);
+          chatHistory.push({ role: 'model', parts: [{ text: reply }] });
+        } catch (err) {
+          loadingEl.innerHTML = renderMarkdown('Không thể kết nối tới Gemini lúc này. Bạn thử lại sau nhé!');
+          chatHistory.pop();
+        } finally {
+          $('chat-send-btn').disabled = false;
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+      }
+      $('fab-chat').onclick = () => {
+        chatPanel.classList.toggle('hidden');
+        if (!chatPanel.classList.contains('hidden')) setTimeout(() => $('chat-input').focus(), 50);
+      };
+      $('chat-close-btn').onclick = () => chatPanel.classList.add('hidden');
+      $('chat-clear-btn').onclick = () => {
+        chatHistory = [];
+        chatMessages.innerHTML = '<div class="chat-msg chat-msg-ai">Đã xóa lịch sử trò chuyện. Bạn muốn hỏi gì tiếp nào? ✨</div>';
+      };
+      $('chat-form').onsubmit = e => { e.preventDefault(); sendChatPrompt($('chat-input').value); };
+      document.querySelectorAll('.chat-chip').forEach(b => b.onclick = () => sendChatPrompt(b.getAttribute('data-q')));
+
+      /* ================= TAB 1: LUYỆN NGHE ================= */
+      let activeLessonId = state.lessons[0].id;
+      let listenMode = 'sub', cueIdx = 0, wordIdx = -1, playRate = 1, syncOffset = 0, loopCue = false;
+      let dictDiff = 'med', dictRev = 0;
+      let ytPlayer = null, ytReady = false, pendingVid = null, syncTimer = null;
+      let mediaRec = null, recUrl = '';
+
+      function extractYT(url) {
+        const s = String(url || '').trim();
+        const m = s.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([a-zA-Z0-9_-]{11})/);
+        if (m) return m[1];
+        return /^[a-zA-Z0-9_-]{11}$/.test(s) ? s : '';
+      }
+      function fmtTime(sec) { const s = Math.max(0, Math.floor(sec)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+      function parseSub(raw) {
+        const lines = String(raw || '').replace(/\r/g, '').split('\n');
+        const cues = [];
+        lines.forEach(l => {
+          const t = l.trim();
+          if (!t || t === 'WEBVTT' || /^\d+$/.test(t) || t.includes('-->')) return;
+          const m = t.match(/^\[?(\d{1,2}):(\d{2})\]?\s+(.+)$/);
+          if (m) cues.push({ start: Number(m[1]) * 60 + Number(m[2]), text: m[3].trim() });
+          else cues.push({ start: cues.length * 5, text: t });
+        });
+        cues.forEach((c, i) => {
+          c.end = cues[i + 1] ? Math.max(c.start + 1.5, cues[i + 1].start) : c.start + 5;
+          const ws = c.text.split(/\s+/).filter(Boolean);
+          const step = (c.end - c.start) / Math.max(1, ws.length);
+          c.words = ws.map((w, j) => ({ text: w, start: c.start + j * step, end: c.start + (j + 1) * step }));
+        });
+        return cues;
+      }
+      function getLesson() { return state.lessons.find(l => l.id === activeLessonId) || state.lessons[0]; }
+      function ensureCueWords(l) {
+        l.cues.forEach((c, i) => {
+          if (!c.end) c.end = l.cues[i + 1] ? l.cues[i + 1].start : c.start + 5;
+          if (!c.words) {
+            const ws = c.text.split(/\s+/).filter(Boolean), step = (c.end - c.start) / Math.max(1, ws.length);
+            c.words = ws.map((w, j) => ({ text: w, start: c.start + j * step, end: c.start + (j + 1) * step }));
+          }
+        });
+      }
+      window.onYouTubeIframeAPIReady = () => { ytReady = true; if (pendingVid) loadYT(pendingVid); };
+      function loadYT(vid) {
+        if (!vid) { $('tts-fallback').classList.remove('hidden'); return; }
+        $('tts-fallback').classList.add('hidden');
+        if (!ytReady || !window.YT || !YT.Player) { pendingVid = vid; return; }
+        if (ytPlayer && ytPlayer.loadVideoById) { ytPlayer.loadVideoById(vid); return; }
+        ytPlayer = new YT.Player('yt-player-host', {
+          videoId: vid, width: '100%', height: '100%',
+          playerVars: {
+            rel: 0, modestbranding: 1, playsinline: 1,
+            origin: window.location.origin.startsWith('http') ? window.location.origin : undefined
+          },
+          events: {
+            onReady: (ev) => {
+              try {
+                const ifr = ev.target.getIframe();
+                if (ifr) ifr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+              } catch (e) {}
+              startSync();
+            },
+            onStateChange: () => startSync(),
+            onError: () => { toast('Video này có thể bị chặn nhúng. Hãy thử mở trên YouTube hoặc nghe TTS!'); }
+          }
+        });
+      }
+      function startSync() {
+        if (syncTimer) clearInterval(syncTimer);
+        syncTimer = setInterval(() => {
+          if (!ytPlayer || typeof ytPlayer.getCurrentTime !== 'function') return;
+          const rt = ytPlayer.getCurrentTime();
+          if (isNaN(rt)) return;
+          const t = rt + syncOffset;
+          $('cur-time-badge').textContent = fmtTime(rt);
+          const l = getLesson(); ensureCueWords(l);
+          if (loopCue && l.cues[cueIdx] && t >= l.cues[cueIdx].end - 0.1) {
+            ytPlayer.seekTo(Math.max(0, l.cues[cueIdx].start - syncOffset), true); return;
+          }
+          let fc = -1, fw = -1;
+          l.cues.forEach((c, ci) => {
+            if (t >= c.start && t < c.end) {
+              fc = ci;
+              c.words.forEach((w, wi) => { if (t >= w.start && t < w.end) fw = wi; });
+            }
+          });
+          if (fc >= 0 && fc !== cueIdx) {
+            cueIdx = fc; renderSubList();
+            const active = document.querySelector(`.cue-row[data-ci="${cueIdx}"]`);
+            if (active) active.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          if (fw !== wordIdx) {
+            document.querySelectorAll('.t-word.active-word').forEach(el => el.classList.remove('active-word'));
+            wordIdx = fw;
+            const wEl = document.querySelector(`.t-word[data-ci="${fc}"][data-wi="${fw}"]`);
+            if (wEl) wEl.classList.add('active-word');
+          }
+        }, 80);
+      }
+      function renderLessonChips() {
+        $('lesson-chips').innerHTML = state.lessons.map(l => `
+          <div class="inline-flex items-center gap-1 rounded-full pl-3 pr-1.5 py-1 text-xs font-bold ${l.id === activeLessonId ? 'btn-accent' : 'btn-ghost'}">
+            <button type="button" data-lid="${esc(l.id)}" class="bg-transparent border-0 text-inherit font-inherit cursor-pointer p-0">${esc(l.title)}</button>
+            <button type="button" data-del-lid="${esc(l.id)}" class="bg-transparent border-0 text-inherit opacity-70 hover:opacity-100 cursor-pointer px-1 text-sm leading-none" title="Xóa bài này">×</button>
+          </div>
+        `).join('');
+        $('lesson-chips').querySelectorAll('[data-lid]').forEach(b => b.onclick = () => selectLesson(b.getAttribute('data-lid')));
+        $('lesson-chips').querySelectorAll('[data-del-lid]').forEach(b => b.onclick = e => {
+          e.stopPropagation();
+          const delId = b.getAttribute('data-del-lid');
+          if (state.lessons.length <= 1) return toast('Cần giữ lại ít nhất 1 bài nghe nhé!');
+          const target = state.lessons.find(x => x.id === delId);
+          if (!confirm(`Xóa bài "${target ? target.title : ''}"?`)) return;
+          state.lessons = state.lessons.filter(x => x.id !== delId);
+          if (activeLessonId === delId) activeLessonId = state.lessons[0].id;
+          saveState();
+          selectLesson(activeLessonId);
+          toast('Đã xóa bài nghe!');
+        });
+      }
+      function selectLesson(id) {
+        activeLessonId = id; cueIdx = 0; dictRev = 0;
+        const l = getLesson(); ensureCueWords(l);
+        const ytLink = $('yt-open-link');
+        if (ytLink) {
+          if (l.videoId) { ytLink.href = 'https://www.youtube.com/watch?v=' + l.videoId; ytLink.classList.remove('hidden'); }
+          else ytLink.classList.add('hidden');
+        }
+        renderLessonChips(); renderSubList(); renderDictMode(); renderShadowMode();
+        if (l.videoId) loadYT(l.videoId); else $('tts-fallback').classList.remove('hidden');
+      }
+      function renderSubList() {
+        const l = getLesson(); ensureCueWords(l);
+        $('lmode-sub').innerHTML = l.cues.map((c, ci) => `
+          <div class="cue-row ${ci === cueIdx ? 'active-cue' : ''}" data-ci="${ci}">
+            <div class="flex items-start gap-2">
+              <span class="font-mono text-[11px] pt-1 shrink-0" style="color: var(--accent);">${fmtTime(c.start)}</span>
+              <div class="flex-1 text-sm leading-relaxed">
+                ${c.words.map((w, wi) => `<span class="t-word" data-ci="${ci}" data-wi="${wi}">${esc(w.text)}</span>`).join(' ')}
+                ${c.vi ? `<div class="text-xs mt-0.5" style="color: var(--text-muted);">${esc(c.vi)}</div>` : ''}
+              </div>
+            </div>
+          </div>
+        `).join('');
+        $('lmode-sub').querySelectorAll('.cue-row').forEach(r => {
+          r.onclick = e => {
+            if (e.target.classList.contains('t-word')) return;
+            cueIdx = Number(r.getAttribute('data-ci'));
+            if (ytPlayer && ytPlayer.seekTo) ytPlayer.seekTo(Math.max(0, l.cues[cueIdx].start - syncOffset), true);
+            renderSubList(); renderDictMode(); renderShadowMode();
+          };
+        });
+        $('lmode-sub').querySelectorAll('.t-word').forEach(w => {
+          w.onclick = e => {
+            e.stopPropagation();
+            const clean = w.textContent.replace(/[^a-zA-Z'-]/g, '');
+            const ci = Number(w.getAttribute('data-ci'));
+            if (clean) openNoteModal(clean, l.cues[ci].text);
+          };
+        });
+      }
+      function maskW(w, d) {
+        const c = w.replace(/[^a-zA-Z0-9']/g, '');
+        if (!c) return w;
+        if (d === 'easy') return c.length <= 2 ? w : w.slice(0, 2) + '•'.repeat(c.length - 2);
+        if (d === 'med') return w.slice(0, 1) + '•'.repeat(Math.max(1, c.length - 1));
+        return '•'.repeat(c.length);
+      }
+      function renderDictMode() {
+        const l = getLesson(), c = l.cues[cueIdx] || l.cues[0];
+        const ws = c.text.split(/\s+/);
+        $('dict-blanks').innerHTML = ws.map((w, i) => `
+          <button type="button" class="word-blank ${i < dictRev ? 'revealed' : ''}" data-i="${i}">${i < dictRev ? esc(w) : esc(maskW(w, dictDiff))}</button>
+        `).join('');
+        $('dict-blanks').querySelectorAll('.word-blank').forEach(b => b.onclick = () => { dictRev = Math.max(dictRev, Number(b.getAttribute('data-i')) + 1); renderDictMode(); });
+      }
+      function checkDict() {
+        const l = getLesson(), c = l.cues[cueIdx] || l.cues[0];
+        const target = c.text.split(/\s+/);
+        const typed = $('dict-input').value.trim().split(/\s+/).filter(Boolean);
+        let ok = 0;
+        const html = target.map((tw, i) => {
+          const hit = norm(tw) === norm(typed[i] || '');
+          if (hit) ok++;
+          return `<span class="${hit ? 'diff-ok' : 'diff-bad'}">${esc(typed[i] || '___')}</span>`;
+        }).join(' ');
+        const pct = Math.round((ok / Math.max(1, target.length)) * 100);
+        $('dict-feedback').innerHTML = `<div class="text-xs font-bold">Độ khớp: ${pct}% (${ok}/${target.length} từ)</div><div class="flex flex-wrap gap-1">${html}</div>`;
+        if (pct === 100) { addXP(10); toast('Chính xác 100%! +10 EXP'); }
+      }
+      function renderShadowMode() {
+        const l = getLesson(), c = l.cues[cueIdx] || l.cues[0];
+        $('shadow-sentence').textContent = c.text;
+        $('shadow-ipa').textContent = c.ipa ? '/' + c.ipa + '/' : '';
+        $('shadow-vi').textContent = c.vi || '';
+      }
+
+      document.querySelectorAll('.listen-mode-btn').forEach(b => b.onclick = () => {
+        listenMode = b.getAttribute('data-lmode');
+        document.querySelectorAll('.listen-mode-btn').forEach(x => x.className = x === b ? 'listen-mode-btn btn-accent px-3 py-1.5 rounded-xl text-xs' : 'listen-mode-btn btn-ghost px-3 py-1.5 rounded-xl text-xs font-bold');
+        ['sub', 'dict', 'shadow'].forEach(k => {
+          $('lmode-' + k).classList.toggle('hidden', k !== listenMode);
+          if (k === listenMode) $('lmode-' + k).classList.add('flex');
+        });
+      });
+      document.querySelectorAll('.diff-btn').forEach(b => b.onclick = () => {
+        dictDiff = b.getAttribute('data-diff');
+        document.querySelectorAll('.diff-btn').forEach(x => x.className = x === b ? 'diff-btn btn-accent px-2.5 py-1 rounded-lg text-xs' : 'diff-btn btn-ghost px-2.5 py-1 rounded-lg text-xs font-bold');
+        renderDictMode();
+      });
+      document.querySelectorAll('.speed-btn').forEach(b => b.onclick = () => {
+        playRate = parseFloat(b.getAttribute('data-rate'));
+        if (ytPlayer && ytPlayer.setPlaybackRate) try { ytPlayer.setPlaybackRate(playRate); } catch (e) {}
+        document.querySelectorAll('.speed-btn').forEach(x => x.className = x === b ? 'speed-btn btn-accent px-2 py-1 rounded-lg text-xs font-bold' : 'speed-btn btn-ghost px-2 py-1 rounded-lg text-xs font-bold');
+      });
+      $('btn-loop-cue').onclick = () => { loopCue = !loopCue; $('btn-loop-cue').classList.toggle('btn-active-pill', loopCue); };
+      $('btn-tts-play').onclick = $('btn-tts-mini').onclick = $('btn-tts-strip').onclick = $('shadow-tts-btn').onclick = () => speak(getLesson().cues[cueIdx].text, playRate);
+      $('sync-slider').oninput = e => { syncOffset = parseFloat(e.target.value); $('sync-val').textContent = (syncOffset > 0 ? '+' : '') + syncOffset.toFixed(1) + 's'; };
+      $('dict-hint-btn').onclick = () => { dictRev++; renderDictMode(); };
+      $('dict-check-btn').onclick = checkDict;
+      $('dict-show-btn').onclick = () => { $('dict-feedback').innerHTML = `<div class="sub-card p-2 text-xs">Đáp án: <strong>${esc(getLesson().cues[cueIdx].text)}</strong></div>`; };
+      $('dict-input').addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); checkDict(); }
+        if (e.ctrlKey && e.code === 'Space') { e.preventDefault(); dictRev++; renderDictMode(); }
+      });
+      const stepCue = d => { const l = getLesson(); cueIdx = (cueIdx + d + l.cues.length) % l.cues.length; dictRev = 0; $('dict-feedback').innerHTML = ''; renderSubList(); renderDictMode(); renderShadowMode(); };
+      $('dict-prev').onclick = $('shadow-prev').onclick = () => stepCue(-1);
+      $('dict-next').onclick = $('shadow-next').onclick = () => stepCue(1);
+      $('shadow-rec-btn').onclick = () => {
+        if (mediaRec) { mediaRec.stop(); mediaRec = null; $('shadow-rec-btn').textContent = '🎙️ Ghi âm'; return; }
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return toast('Trình duyệt không hỗ trợ ghi âm.');
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(stream => {
+          const chunks = [];
+          mediaRec = new MediaRecorder(stream);
+          mediaRec.ondataavailable = ev => chunks.push(ev.data);
+          mediaRec.onstop = () => { recUrl = URL.createObjectURL(new Blob(chunks, { type: 'audio/webm' })); $('shadow-audio').src = recUrl; $('shadow-audio').classList.remove('hidden'); };
+          mediaRec.start(); $('shadow-rec-btn').textContent = '⏹ Dừng ghi';
+        }).catch(() => toast('Không truy cập được micro.'));
+      };
+      $('btn-open-import').onclick = () => { $('import-modal').classList.remove('hidden'); $('import-modal').classList.add('flex'); };
+      $('close-import-modal').onclick = () => { $('import-modal').classList.add('hidden'); $('import-modal').classList.remove('flex'); };
+      $('btn-load-demo').onclick = $('imp-demo').onclick = () => {
+        if (!state.lessons.some(l => l.id === DEMO_LESSONS[0].id)) state.lessons.unshift(DEMO_LESSONS[0]);
+        saveState(); selectLesson(DEMO_LESSONS[0].id); $('import-modal').classList.add('hidden'); toast('Đã nạp mẫu demo!');
+      };
+      let fetchedAutoCues = null;
+      $('imp-url').addEventListener('input', () => { fetchedAutoCues = null; });
+
+      async function fetchAutoTranscript(vid) {
+        const btn = $('imp-auto-sub');
+        const saveBtn = $('imp-save');
+        const st = $('imp-sub-status');
+        btn.disabled = true; btn.textContent = '⏳ Đang lấy...';
+        saveBtn.disabled = true;
+        st.classList.remove('hidden');
+        st.style.color = 'var(--accent)';
+        st.textContent = 'Đang tự động lấy phụ đề từ YouTube...';
+        try {
+          const res = await fetch(`/.netlify/functions/transcript?v=${vid}&lang=en`);
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.error || ('HTTP ' + res.status));
+          if (!data.segments || !data.segments.length) throw new Error('Không có dữ liệu phụ đề.');
+          fetchedAutoCues = data.segments;
+          if (!$('imp-title').value.trim()) $('imp-title').value = 'YouTube (' + vid + ')';
+          st.style.color = 'var(--good)';
+          st.textContent = `✓ Đã lấy ${data.segments.length} câu (${data.isAuto ? 'Auto-caption' : 'Phụ đề thủ công'})!`;
+          return data.segments;
+        } catch (err) {
+          fetchedAutoCues = null;
+          st.style.color = 'var(--bad)';
+          st.textContent = '✗ Lỗi: ' + err.message;
+          toast('Không lấy được phụ đề tự động.');
+          return null;
+        } finally {
+          btn.disabled = false; btn.textContent = '✨ Tự lấy phụ đề';
+          saveBtn.disabled = false;
+        }
+      }
+
+      $('imp-auto-sub').onclick = async () => {
+        const vid = extractYT($('imp-url').value);
+        if (!vid) return toast('Hãy dán link YouTube hợp lệ trước nhé!');
+        const cues = await fetchAutoTranscript(vid);
+        if (cues && cues.length) toast(`Đã lấy xong ${cues.length} câu phụ đề!`);
+      };
+
+      $('imp-save').onclick = async () => {
+        const vid = extractYT($('imp-url').value);
+        if (!vid) return toast('Hãy dán link YouTube hợp lệ trước nhé!');
+        const cues = (fetchedAutoCues && fetchedAutoCues.length) ? fetchedAutoCues : await fetchAutoTranscript(vid);
+        if (!cues || !cues.length) return;
+        const title = $('imp-title').value.trim() || ('YouTube (' + vid + ')');
+        const nl = { id: 'c-' + Date.now(), title, videoId: vid, cues };
+        fetchedAutoCues = null;
+        $('imp-sub-status').classList.add('hidden');
+        state.lessons.unshift(nl); saveState(); $('import-modal').classList.add('hidden');
+        selectLesson(nl.id); toast('Đã thêm bài nghe mới!');
+      };
+
+      /* ================= TAB 2: LUYỆN TỪ (5 MINI-GAMES) ================= */
+      let gTab = 'srs', fcIdx = 0, fcFlip = false;
+      let tf = { idx: 0, score: 0, streak: 0, isTrue: true, shown: '' };
+      let tp = { idx: 0, score: 0, hint: false, diff: 'easy', draft: '', revealed: {}, checked: false, fb: '' };
+      let sn = { idx: 0, fb: '' };
+      let qz = { idx: 0, score: 0, reverse: false, opts: [], picked: null };
+      const pickV = i => state.vocab[((i % state.vocab.length) + state.vocab.length) % state.vocab.length];
+
+      document.querySelectorAll('.gtab').forEach(b => b.onclick = () => {
+        gTab = b.getAttribute('data-gtab');
+        document.querySelectorAll('.gtab').forEach(x => x.className = x === b ? 'gtab btn-accent px-3.5 py-2 rounded-xl text-xs' : 'gtab btn-ghost px-3.5 py-2 rounded-xl text-xs font-bold');
+        if (gTab === 'tf') prepTF();
+        if (gTab === 'quiz') prepQuiz();
+        renderGameStage();
+      });
+      function prepTF() {
+        const v = pickV(tf.idx);
+        const alt = pickV(tf.idx + 1 + Math.floor(Math.random() * Math.max(1, state.vocab.length - 1)));
+        tf.isTrue = Math.random() > 0.45 || state.vocab.length < 2;
+        tf.shown = tf.isTrue ? v.vi : alt.vi;
+      }
+      function prepQuiz() {
+        const v = pickV(qz.idx);
+        const key = qz.reverse ? 'word' : 'vi';
+        const opts = [v[key]];
+        [...state.vocab].sort(() => Math.random() - 0.5).forEach(x => { if (opts.length < 4 && !opts.includes(x[key])) opts.push(x[key]); });
+        qz.opts = opts.sort(() => Math.random() - 0.5);
+        qz.picked = null;
+      }
+      function renderGameStage() {
+        $('game-count-badge').textContent = state.vocab.length + ' từ sẵn sàng';
+        const st = $('game-stage');
+        if (!state.vocab.length) { st.innerHTML = '<div class="glass-card p-6 text-center text-sm">Chưa có từ vựng nào. Bấm <strong>+ Note từ mới</strong> để thêm nhé!</div>'; return; }
+
+        if (gTab === 'srs') {
+          const v = pickV(fcIdx);
+          st.innerHTML = `
+            <div class="glass-card p-6 flex flex-col items-center gap-5">
+              <div class="text-xs font-bold" style="color: var(--text-muted);">Thẻ ${(fcIdx % state.vocab.length) + 1} / ${state.vocab.length} · Chạm để lật thẻ</div>
+              <div class="perspective w-full max-w-md cursor-pointer" id="fc-box">
+                <div class="flip-inner ${fcFlip ? 'is-flipped' : ''}" id="fc-inner">
+                  <div class="flip-face glass-card">
+                    <span class="text-[11px] uppercase px-2.5 py-0.5 rounded-full mb-2" style="background: var(--accent-soft); color: var(--accent);">${esc(v.pos || 'word')}</span>
+                    <div class="font-display text-3xl font-bold mb-1">${esc(v.word)}</div>
+                    <div class="text-sm mb-3" style="color: var(--text-muted);">${esc(v.ipa || '')}</div>
+                    <button type="button" id="fc-tts" class="btn-ghost px-3.5 py-1.5 rounded-full text-xs font-bold">🔊 Nghe</button>
+                  </div>
+                  <div class="flip-face flip-back glass-card">
+                    <div class="font-display text-2xl font-bold mb-2" style="color: var(--accent);">${esc(v.vi)}</div>
+                    <div class="text-sm italic" style="color: var(--text-muted);">${esc(v.example || '')}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button type="button" class="srs-btn btn-ghost px-4 py-2 rounded-xl text-xs font-bold" data-q="0" style="color: var(--bad);">Chưa nhớ</button>
+                <button type="button" class="srs-btn btn-ghost px-4 py-2 rounded-xl text-xs font-bold" data-q="1">Khó</button>
+                <button type="button" class="srs-btn btn-accent px-5 py-2 rounded-xl text-xs" data-q="2">Tốt</button>
+                <button type="button" class="srs-btn btn-ghost px-4 py-2 rounded-xl text-xs font-bold" data-q="3" style="color: var(--good);">Dễ</button>
+              </div>
+            </div>`;
+          $('fc-box').onclick = e => { if (e.target.closest('#fc-tts')) return; fcFlip = !fcFlip; $('fc-inner').classList.toggle('is-flipped', fcFlip); };
+          $('fc-tts').onclick = e => { e.stopPropagation(); speak(v.word, 0.95); };
+          st.querySelectorAll('.srs-btn').forEach(b => b.onclick = () => {
+            const q = Number(b.getAttribute('data-q'));
+            v.dueAt = Date.now() + (q === 0 ? 0.01 : q === 1 ? 1 : q === 2 ? 3 : 7) * 86400000;
+            addXP(q >= 2 ? 5 : 2); fcFlip = false; fcIdx++; renderGameStage(); toast('Đã cập nhật lịch ôn SRS!');
+          });
+        } else if (gTab === 'tf') {
+          if (!tf.shown) prepTF();
+          const v = pickV(tf.idx);
+          st.innerHTML = `
+            <div class="glass-card p-6 max-w-lg mx-auto text-center flex flex-col gap-4">
+              <div class="flex justify-between text-xs font-bold" style="color: var(--text-muted);">
+                <span>Điểm: <strong style="color: var(--accent);">${tf.score}</strong></span>
+                <span>Chuỗi đúng: <strong style="color: var(--good);">🔥 ${tf.streak}</strong></span>
+              </div>
+              <div class="font-display text-3xl font-bold">${esc(v.word)}</div>
+              <div class="sub-card p-3 text-base font-semibold">= ${esc(tf.shown)}</div>
+              <div class="flex justify-center gap-3">
+                <button type="button" id="tf-ok" class="btn-accent px-7 py-2.5 rounded-xl text-sm">✓ Đúng</button>
+                <button type="button" id="tf-no" class="btn-ghost px-7 py-2.5 rounded-xl text-sm font-bold" style="color: var(--bad);">✕ Sai</button>
+              </div>
+            </div>`;
+          const ans = p => {
+            if (p === tf.isTrue) { tf.score += 10; tf.streak++; addXP(5); toast('Đúng rồi! +5 EXP'); }
+            else { tf.streak = 0; toast(`Sai rồi! "${v.word}" = ${v.vi}`); }
+            tf.idx++; prepTF(); renderGameStage();
+          };
+          $('tf-ok').onclick = () => ans(true); $('tf-no').onclick = () => ans(false);
+        } else if (gTab === 'type') {
+          const v = pickV(tp.idx);
+          const targetWords = v.word.trim().split(/\s+/);
+          const cleanLetters = v.word.replace(/\s+/g, '');
+          const getTypedChars = () => (tp.draft || '').replace(/\s+/g, '');
+
+          const renderSlotsHtml = () => {
+            const typed = getTypedChars();
+            let globalIdx = 0;
+            return targetWords.map(w => {
+              const tiles = w.split('').map((ch, wi) => {
+                const idx = globalIdx++;
+                const isFirst = tp.diff === 'easy' && wi === 0;
+                const isRev = !!tp.revealed[idx] || isFirst;
+                const typedCh = typed[idx];
+                let cls = 'letter-slot', label = '_';
+                if (tp.checked) {
+                  if (typedCh && typedCh.toLowerCase() === ch.toLowerCase()) { cls += ' slot-ok'; label = typedCh; }
+                  else { cls += ' slot-bad'; label = typedCh || ch; }
+                } else if (typedCh) {
+                  cls += ' filled'; label = typedCh;
+                } else if (isRev) {
+                  cls += ' revealed'; label = ch;
+                }
+                return `<button type="button" class="${cls}" data-slot="${idx}" title="Bấm để mở chữ cái này">${esc(label)}</button>`;
+              }).join('');
+              return `<div class="letter-word-group">${tiles}</div>`;
+            }).join('');
+          };
+
+          st.innerHTML = `
+            <div class="glass-card p-6 max-w-lg mx-auto flex flex-col gap-4">
+              <div class="flex flex-wrap justify-between items-center gap-2 text-xs font-bold" style="color: var(--text-muted);">
+                <span>Nghe phát âm &amp; gõ lại từ tiếng Anh</span>
+                <span>Điểm: <strong style="color: var(--accent);">${tp.score}</strong></span>
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-1.5">
+                <button type="button" id="tp-play" class="btn-accent px-3.5 py-1.5 rounded-full text-xs">🔊 Nghe</button>
+                <button type="button" id="tp-slow" class="btn-ghost px-3.5 py-1.5 rounded-full text-xs font-bold">🐢 Chậm</button>
+                <button type="button" id="tp-hint-btn" class="btn-ghost px-3.5 py-1.5 rounded-full text-xs font-bold">${tp.hint ? 'Ẩn nghĩa' : '💡 Gợi ý nghĩa'}</button>
+                <button type="button" id="tp-reveal-one" class="btn-ghost px-3.5 py-1.5 rounded-full text-xs font-bold">💡 Gợi ý 1 chữ</button>
+              </div>
+              <div class="flex items-center justify-center gap-2 text-[11px] font-bold">
+                <span style="color: var(--text-muted);">Độ khó:</span>
+                <button type="button" id="tp-diff-easy" class="${tp.diff === 'easy' ? 'btn-accent' : 'btn-ghost'} px-3 py-1 rounded-full">Dễ (hiện chữ đầu)</button>
+                <button type="button" id="tp-diff-hard" class="${tp.diff === 'hard' ? 'btn-accent' : 'btn-ghost'} px-3 py-1 rounded-full">Khó (ẩn hết)</button>
+              </div>
+              ${tp.hint ? `<div class="sub-card p-2.5 text-center text-sm font-semibold">${esc(v.vi)}</div>` : ''}
+              <div id="tp-slots" class="letter-slots-wrap py-1">${renderSlotsHtml()}</div>
+              <input id="tp-inp" class="themed-input text-sm text-center font-semibold tracking-wide" value="${esc(tp.draft)}" placeholder="Gõ chính xác từ tiếng Anh..." autocomplete="off" />
+              <div class="flex gap-2">
+                <button type="button" id="tp-check" class="btn-accent flex-1 py-2.5 rounded-xl text-sm">Kiểm tra</button>
+                <button type="button" id="tp-skip" class="btn-ghost px-4 py-2.5 rounded-xl text-xs font-bold">Từ khác →</button>
+              </div>
+              ${tp.fb ? `<div class="text-center text-xs font-bold">${tp.fb}</div>` : ''}
+            </div>`;
+
+          const bindSlots = () => {
+            st.querySelectorAll('.letter-slot').forEach(btn => {
+              btn.onclick = () => {
+                tp.revealed[Number(btn.getAttribute('data-slot'))] = true;
+                $('tp-slots').innerHTML = renderSlotsHtml();
+                bindSlots();
+              };
+            });
+          };
+          bindSlots();
+
+          $('tp-play').onclick = () => speak(v.word, 1);
+          $('tp-slow').onclick = () => speak(v.word, 0.68);
+          $('tp-hint-btn').onclick = () => { tp.hint = !tp.hint; renderGameStage(); };
+          $('tp-diff-easy').onclick = () => { tp.diff = 'easy'; renderGameStage(); };
+          $('tp-diff-hard').onclick = () => { tp.diff = 'hard'; tp.revealed = {}; renderGameStage(); };
+          $('tp-reveal-one').onclick = () => {
+            for (let i = 0; i < cleanLetters.length; i++) {
+              const isFirst = tp.diff === 'easy' && v.word.trim().split(/\s+/).reduce((acc, w, wi) => {
+                const start = wi === 0 ? 0 : acc.next;
+                if (i === start) acc.hit = true;
+                acc.next = start + w.length;
+                return acc;
+              }, { next: 0, hit: false }).hit;
+              if (!isFirst && !tp.revealed[i]) { tp.revealed[i] = true; break; }
+            }
+            $('tp-slots').innerHTML = renderSlotsHtml();
+            bindSlots();
+          };
+          $('tp-inp').oninput = e => {
+            tp.draft = e.target.value;
+            tp.checked = false;
+            $('tp-slots').innerHTML = renderSlotsHtml();
+            bindSlots();
+          };
+          const resetTP = (nextIdx) => {
+            tp.idx = nextIdx; tp.draft = ''; tp.revealed = {}; tp.hint = false; tp.checked = false; tp.fb = '';
+          };
+          $('tp-skip').onclick = () => { resetTP(tp.idx + 1); renderGameStage(); };
+          const check = () => {
+            const val = $('tp-inp').value.trim();
+            tp.draft = val;
+            if (norm(val) === norm(v.word)) {
+              tp.score += 10; addXP(8); toast(`Chính xác "${v.word}"! +8 EXP`);
+              resetTP(tp.idx + 1);
+              tp.fb = `<span style="color:var(--good);">✓ Tuyệt vời! Từ tiếp theo sẵn sàng.</span>`;
+            } else {
+              tp.checked = true;
+              tp.fb = `<span style="color:var(--bad);">Chưa đúng lắm — bấm từng ô chữ để xem gợi ý nhé!</span>`;
+            }
+            renderGameStage();
+          };
+          $('tp-check').onclick = check;
+          $('tp-inp').addEventListener('keydown', e => { if (e.key === 'Enter') check(); });
+          speak(v.word, 0.95);
+        } else if (gTab === 'sentence') {
+          const v = pickV(sn.idx);
+          st.innerHTML = `
+            <div class="glass-card p-5 max-w-2xl mx-auto flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-[11px] uppercase font-bold" style="color: var(--text-muted);">Đặt câu với từ (${esc(v.pos || 'word')})</div>
+                  <div class="flex items-center gap-2"><h4 class="font-display text-3xl font-bold" style="color: var(--accent);">${esc(v.word)}</h4><button type="button" id="sn-tts" class="btn-ghost px-2.5 py-1 rounded-full text-xs">🔊</button></div>
+                  <div class="text-sm font-semibold">${esc(v.vi)}</div>
+                </div>
+                <button type="button" id="sn-next" class="btn-ghost px-3.5 py-2 rounded-xl text-xs font-bold">Đổi từ →</button>
+              </div>
+              <textarea id="sn-ta" rows="3" class="themed-input text-sm" placeholder="Viết 1 câu tiếng Anh hoàn chỉnh chứa từ &quot;${esc(v.word)}&quot;..."></textarea>
+              <button type="button" id="sn-check" class="btn-accent py-2.5 rounded-xl text-sm flex items-center justify-center gap-2">🤖 AI Chấm &amp; Nâng cấp câu</button>
+              <div id="sn-fb">${sn.fb}</div>
+            </div>`;
+          $('sn-tts').onclick = () => speak(v.word, 0.95);
+          $('sn-next').onclick = () => { sn.idx++; sn.fb = ''; renderGameStage(); };
+          $('sn-check').onclick = async () => {
+            const raw = $('sn-ta').value.trim();
+            if (!raw) return toast('Hãy viết câu trước khi chấm nhé!');
+            const btn = $('sn-check');
+            btn.disabled = true; btn.innerHTML = '⏳ AI đang chấm &amp; nâng cấp câu...';
+            const bindActions = (upg) => {
+              if ($('sn-copy-upg')) $('sn-copy-upg').onclick = () => {
+                const ta = document.createElement('textarea'); ta.value = upg; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); toast('Đã chép câu nâng cấp!'); } catch (e) {}
+                ta.remove();
+              };
+              if ($('sn-save-ex')) $('sn-save-ex').onclick = () => { v.example = upg; saveState(); toast('Đã lưu câu mẫu vào Sổ từ!'); };
+            };
+            const fallback = () => {
+              const re = new RegExp(`(${v.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
+              const hasWord = re.test(raw), cap = /^[A-Z]/.test(raw), punct = /[.!?]$/.test(raw), lenOk = raw.split(/\s+/).filter(Boolean).length >= 5;
+              const score = (hasWord ? 4 : 0) + (cap ? 2 : 0) + (punct ? 2 : 0) + (lenOk ? 2 : 0);
+              const upg = v.example || (raw.charAt(0).toUpperCase() + raw.slice(1) + (punct ? '' : '.'));
+              if (score >= 8) addXP(10);
+              sn.fb = `<div class="sub-card p-4 flex flex-col gap-2 text-xs">
+                <div class="flex justify-between font-bold"><span>📊 Chấm nhanh (ngoại tuyến)</span><span style="color:var(--accent);">${score}/10</span></div>
+                <div>${esc(raw)}</div>
+                <div class="font-bold pt-1" style="color:var(--accent);">✨ Gợi ý: ${esc(upg)}</div>
+                <div class="flex gap-2 pt-1"><button type="button" id="sn-copy-upg" class="btn-ghost px-3 py-1 rounded-lg text-xs font-bold">📋 Chép</button><button type="button" id="sn-save-ex" class="btn-accent px-3 py-1 rounded-lg text-xs">💾 Lưu mẫu</button></div>
+              </div>`;
+              $('sn-fb').innerHTML = sn.fb; bindActions(upg);
+            };
+            try {
+              const apiKey = "";
+              const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+              const payload = {
+                contents: [{ parts: [{ text: `Từ mục tiêu: "${v.word}" (${v.vi}). Câu học viên: "${raw}". Trả về JSON tiếng Việt gồm: score (0-10), overview, issues (mảng string), correctedB1B2, upgradedC1, upgradeReason.` }] }],
+                generationConfig: {
+                  responseMimeType: "application/json",
+                  responseSchema: {
+                    type: "OBJECT",
+                    properties: { score: { type: "NUMBER" }, overview: { type: "STRING" }, issues: { type: "ARRAY", items: { type: "STRING" } }, correctedB1B2: { type: "STRING" }, upgradedC1: { type: "STRING" }, upgradeReason: { type: "STRING" } },
+                    required: ["score", "overview", "issues", "correctedB1B2", "upgradedC1", "upgradeReason"]
+                  }
+                }
+              };
+              const r = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              const data = JSON.parse((await r.json()).candidates[0].content.parts[0].text);
+              const sc = Math.max(0, Math.min(10, Math.round((Number(data.score) || 0) * 10) / 10));
+              if (sc >= 7) addXP(12);
+              const upg = data.upgradedC1 || data.correctedB1B2;
+              sn.fb = `<div class="sub-card p-4 flex flex-col gap-2.5 text-xs">
+                <div class="flex justify-between items-center border-b pb-2" style="border-color:var(--border-inner);"><div><strong>1. Điểm &amp; Nhận xét</strong><div style="color:var(--text-muted);">${renderMarkdown(data.overview)}</div></div><span class="px-2.5 py-1 rounded-full font-extrabold" style="background:var(--accent-soft);color:var(--accent);">${sc}/10</span></div>
+                <div><strong>2. Cần sửa:</strong> ${data.issues.length ? data.issues.map(x => `<div class="chat-bullet"><span>${renderMarkdown(x)}</span></div>`).join('') : '<span style="color:var(--good);">✓ Không có lỗi đáng kể!</span>'}</div>
+                <div class="p-2.5 rounded-lg" style="background:rgba(var(--surface-rgb),0.7);"><strong style="color:var(--good);">3. Chuẩn B1–B2:</strong> ${esc(data.correctedB1B2)}</div>
+                <div class="p-2.5 rounded-lg" style="background:var(--accent-soft);"><strong style="color:var(--accent);">4. Nâng cấp B2+/C1:</strong> <div class="font-bold">${esc(upg)}</div><div class="italic" style="color:var(--text-muted);">${renderMarkdown(data.upgradeReason)}</div>
+                <div class="flex gap-2 pt-2"><button type="button" id="sn-copy-upg" class="btn-ghost px-3 py-1 rounded-lg text-xs font-bold">📋 Chép câu nâng cấp</button><button type="button" id="sn-save-ex" class="btn-accent px-3 py-1 rounded-lg text-xs">💾 Lưu vào Sổ từ</button></div></div>
+              </div>`;
+              $('sn-fb').innerHTML = sn.fb; bindActions(upg); toast(`AI đã chấm: ${sc}/10!`);
+            } catch (e) { fallback(); }
+            finally { btn.disabled = false; btn.innerHTML = '🤖 AI Chấm &amp; Nâng cấp câu'; }
+          };
+        } else {
+          if (!qz.opts.length) prepQuiz();
+          const v = pickV(qz.idx), promptText = qz.reverse ? v.vi : v.word, correct = qz.reverse ? v.word : v.vi;
+          st.innerHTML = `
+            <div class="glass-card p-6 max-w-xl mx-auto flex flex-col gap-4">
+              <div class="flex justify-between items-center text-xs font-bold" style="color: var(--text-muted);">
+                <span>Điểm: <strong style="color: var(--accent);">${qz.score}</strong></span>
+                <button type="button" id="qz-rev" class="btn-ghost px-3 py-1 rounded-full text-xs font-bold">${qz.reverse ? 'Đang hỏi: VI → EN' : 'Đang hỏi: EN → VI'}</button>
+              </div>
+              <div class="text-center font-display text-3xl font-bold py-2">${esc(promptText)}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${qz.opts.map((o, i) => {
+                  let cls = 'btn-ghost';
+                  if (qz.picked !== null) { if (o === correct) cls = 'diff-ok'; else if (o === qz.picked) cls = 'diff-bad'; }
+                  return `<button type="button" class="qz-opt ${cls} p-3 rounded-xl text-sm font-semibold text-left border" data-o="${esc(o)}" ${qz.picked !== null ? 'disabled' : ''}>${['A', 'B', 'C', 'D'][i]}. ${esc(o)}</button>`;
+                }).join('')}
+              </div>
+              ${qz.picked !== null ? `<button type="button" id="qz-next" class="btn-accent py-2 rounded-xl text-xs">Câu tiếp theo →</button>` : ''}
+            </div>`;
+          $('qz-rev').onclick = () => { qz.reverse = !qz.reverse; prepQuiz(); renderGameStage(); };
+          st.querySelectorAll('.qz-opt').forEach(b => b.onclick = () => {
+            qz.picked = b.getAttribute('data-o');
+            if (qz.picked === correct) { qz.score += 10; addXP(5); toast('Đúng rồi! +5 EXP'); } else toast('Chưa đúng rồi!');
+            renderGameStage();
+          });
+          if ($('qz-next')) $('qz-next').onclick = () => { qz.idx++; prepQuiz(); renderGameStage(); };
+        }
+      }
+
+      /* ================= TAB 3: SỔ TỪ ================= */
+      function renderNotebook() {
+        const q = ($('nb-search').value || '').toLowerCase();
+        const list = state.vocab.filter(v => v.word.toLowerCase().includes(q) || v.vi.toLowerCase().includes(q));
+        $('nb-count').textContent = state.vocab.length;
+        const groups = {};
+        list.forEach(v => { const d = v.date || todayISO(); (groups[d] = groups[d] || []).push(v); });
+        $('nb-list').innerHTML = Object.keys(groups).sort().reverse().map(d => `
+          <div class="flex flex-col gap-2">
+            <div class="text-[11px] font-bold uppercase" style="color: var(--text-muted);">${esc(d)} · ${groups[d].length} từ</div>
+            ${groups[d].map(v => {
+              const ex = esc(v.example || '').replace(new RegExp(`(${v.word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi'), '<span class="kw-hl">$1</span>');
+              return `<div class="sub-card p-3 flex items-start justify-between gap-2">
+                <div class="flex-1 min-w-0">
+                  <div><strong class="font-display text-base">${esc(v.word)}</strong> <span class="text-xs" style="color: var(--text-muted);">${esc(v.ipa || '')} · ${esc(v.pos || '')}</span></div>
+                  <div class="text-sm font-semibold">${esc(v.vi)}</div>
+                  ${ex ? `<div class="text-xs italic mt-0.5" style="color: var(--text-muted);">${ex}</div>` : ''}
+                </div>
+                <div class="flex gap-1">
+                  <button type="button" class="nb-tts btn-ghost px-2 py-1 rounded-lg text-xs" data-w="${esc(v.word)}">🔊</button>
+                  <button type="button" class="nb-del btn-ghost px-2 py-1 rounded-lg text-xs" data-id="${esc(v.id)}" style="color: var(--bad);">🗑</button>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        `).join('');
+        $('nb-list').querySelectorAll('.nb-tts').forEach(b => b.onclick = () => speak(b.getAttribute('data-w'), 0.95));
+        $('nb-list').querySelectorAll('.nb-del').forEach(b => b.onclick = () => { state.vocab = state.vocab.filter(v => v.id !== b.getAttribute('data-id')); saveState(); renderNotebook(); });
+      }
+      $('nb-search').oninput = renderNotebook;
+
+      /* ================= TAB 4: LUYỆN VIẾT ================= */
+      let wpId = WRITE_PROMPTS[0].id;
+      function renderWriting() {
+        const wp = WRITE_PROMPTS.find(p => p.id === wpId) || WRITE_PROMPTS[0];
+        $('write-tabs').innerHTML = WRITE_PROMPTS.map(p => `<button type="button" class="wp-b px-3 py-1.5 rounded-full text-xs font-bold ${p.id === wp.id ? 'btn-accent' : 'btn-ghost'}" data-id="${p.id}">${esc(p.title)}</button>`).join('');
+        $('write-tabs').querySelectorAll('.wp-b').forEach(b => b.onclick = () => { wpId = b.getAttribute('data-id'); $('write-sample-box').classList.add('hidden'); renderWriting(); });
+        $('write-vi').textContent = wp.vi;
+        $('write-ta').value = state.writingDrafts[wp.id] || '';
+        const cnt = () => { $('write-words').textContent = $('write-ta').value.trim().split(/\s+/).filter(Boolean).length; };
+        $('write-ta').oninput = () => { state.writingDrafts[wp.id] = $('write-ta').value; saveState(); cnt(); };
+        $('write-sample-btn').onclick = () => { $('write-sample-box').innerHTML = `Mẫu: <strong>${esc(wp.sample)}</strong>`; $('write-sample-box').classList.remove('hidden'); };
+        $('write-save-btn').onclick = () => { saveState(); addXP(5); toast('Đã lưu bản viết! (+5 EXP)'); };
+        cnt();
+      }
+
+      /* ================= TAB 5: HỒ SƠ ================= */
+      function renderProfile() {
+        const lvl = Math.floor((state.xp || 0) / 100) + 1, pct = (state.xp || 0) % 100;
+        $('prof-level').textContent = 'LV.' + lvl;
+        $('prof-streak').textContent = state.streak || 1;
+        $('prof-xp-bar').style.width = pct + '%';
+        $('prof-xp-text').textContent = `${state.xp || 0} EXP · còn ${100 - pct} EXP lên cấp ${lvl + 1}`;
+        const now = new Date(); let hm = '';
+        for (let c = 11; c >= 0; c--) {
+          hm += '<div class="flex flex-col gap-1">';
+          for (let r = 6; r >= 0; r--) {
+            const dt = new Date(now); dt.setDate(now.getDate() - (c * 7 + r));
+            const iso = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+            const n = (state.activity && state.activity[iso]) || 0;
+            hm += `<div class="hm-cell ${n >= 5 ? 'hm-l3' : n >= 2 ? 'hm-l2' : n >= 1 ? 'hm-l1' : ''}" title="${iso}: ${n} hoạt động"></div>`;
+          }
+          hm += '</div>';
+        }
+        $('prof-heatmap').innerHTML = hm;
+      }
+      $('prof-export').onclick = () => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+        a.download = 'englishmate-backup.json'; a.click();
+      };
+      $('prof-import').onchange = e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try { state = Object.assign(state, JSON.parse(r.result)); saveState(); applyTheme(); updateHeader(); renderProfile(); toast('Đã khôi phục dữ liệu!'); }
+          catch (err) { toast('File JSON không hợp lệ.'); }
+        };
+        r.readAsText(f);
+      };
+
+      /* ================= SAFE BOOT ================= */
+      try {
+        applyTheme();
+        updateHeader();
+        selectLesson(activeLessonId);
+        switchView('listen');
+      } catch (err) {
+        console.error('Boot error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>
